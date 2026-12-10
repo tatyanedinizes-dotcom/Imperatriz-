@@ -135,3 +135,6 @@
 [data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-halo{
   stroke:#ffe9ad!important;stroke-width:2!important;opacity:.8!important;
 }
+
+/* Fallback SVG-safe fill for the central medallion */
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse>circle:first-child{fill:#21132f!important;}
