@@ -509,7 +509,7 @@ function applyAutoPass(state) {
   const p = state.players[state.turn];
   if (!p)
     return;
-  state.turnDeadline = 0;
+  state.turnDeadline = Date.now() + TURN_TIMEOUT_MS;
   state.stuckSince = 0;
   if (p.morteArmed)
     p.morteArmed = false;
@@ -709,11 +709,13 @@ var Actions = {
     async handler(ctx, args) {
       const { row, state } = await loadRoom(ctx, args.code);
       const before = state.seq;
+      const deadlineInitialized = state.phase === "playing" && !state.turnDeadline;
+      if (deadlineInitialized) state.turnDeadline = Date.now() + TURN_TIMEOUT_MS;
       applyAutoPass(state);
       const wasRecorded = state.statsRecorded;
       await maybeRecordStats(ctx, state);
       let version = row.version;
-      if (state.seq !== before || state.phase !== row.status || state.statsRecorded !== wasRecorded) {
+      if (deadlineInitialized || state.seq !== before || state.phase !== row.status || state.statsRecorded !== wasRecorded) {
         version = await saveRoom(ctx, row, state);
         ctx.invalidateQueries();
       }
@@ -1104,7 +1106,7 @@ var Actions = {
           throw new Error("Você já tem uma visão esperando o lançamento.");
         current.peek = 1 + Math.floor(Math.random() * 6);
         current.powerUsed = true;
-        state.turnDeadline = 0;
+        state.turnDeadline = Date.now() + TURN_TIMEOUT_MS;
         pushEvent(state, `Sacerdotisa: ${current.name} já sabe o próximo número.`);
       } else if (power === "mago") {
         if (state.awaiting !== "move")
@@ -1123,7 +1125,7 @@ var Actions = {
         state.dice = chosen;
         state.movable = computeMovable(current, chosen);
         current.powerUsed = true;
-        state.turnDeadline = 0;
+        state.turnDeadline = Date.now() + TURN_TIMEOUT_MS;
         pushEvent(state, `Escolha do Mago: ${current.name} trocou o resultado pelo ${chosen}!`);
       } else if (power === "pombagira") {
         if (ti < 0)
@@ -1166,7 +1168,7 @@ var Actions = {
         resolveLanding(state, current, ti, captured);
         state.seq += 1;
         state.lastMove = { pid: current.pid, token: ti, from: -1, path, captured, fog: false, special: "isis", seq: state.seq };
-        state.turnDeadline = 0;
+        state.turnDeadline = Date.now() + TURN_TIMEOUT_MS;
         pushEvent(state, `Saída de Ísis: ${current.name} tirou uma peça da base sem o 6!`);
       } else if (power === "sekhmet") {
         if (state.awaiting !== "roll")
@@ -1188,7 +1190,7 @@ var Actions = {
         const extraLanding = resolveLanding(state, current, ti, captured);
         state.seq += 1;
         state.lastMove = { pid: current.pid, token: ti, from, path, captured, fog: false, special: "sekhmet", seq: state.seq };
-        state.turnDeadline = 0;
+        state.turnDeadline = Date.now() + TURN_TIMEOUT_MS;
         pushEvent(state, `Avanço de Sekhmet: a peça de ${current.name} andou +3 casas!`);
         if (current.tokens.every((x) => x >= FINISH)) {
           const won = state.pot;
