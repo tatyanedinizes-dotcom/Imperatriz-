@@ -126,7 +126,9 @@ var playerSchema = z.object({
   powerUsed: z.boolean(),
   peek: z.number().nullable(),
   pomba: z.array(z.boolean()),
-  morteArmed: z.boolean()
+  morteArmed: z.boolean(),
+  stuckTurns: z.number().default(0),
+  pitySix: z.boolean().default(false)
 });
 var stateSchema = z.object({
   phase: z.enum(["lobby", "playing", "over"]),
@@ -314,6 +316,8 @@ function applyMove(state, ti) {
     return false;
   const dice = state.dice;
   const from = p.tokens[ti] ?? -1;
+  p.stuckTurns = 0;
+  p.pitySix = false;
   p.prot = p.prot.map(() => false);
   const path = [];
   const reversedMove = from >= 0 && !!p.rev[ti];
@@ -453,6 +457,12 @@ function rollDiceInternal(state) {
     state.dice = p.peek;
     p.peek = null;
     pushEvent(state, `Sacerdotisa: ${p.name} tirou o número que viu!`);
+  } else if (p.pitySix) {
+    // Misericórdia do destino: após três turnos sem conseguir mover,
+    // a chance de 6 recebe um aumento relativo de 40% (1/6 -> 7/30).
+    state.dice = Math.random() < (7 / 30) ? 6 : 1 + Math.floor(Math.random() * 5);
+    p.pitySix = false;
+    pushEvent(state, `Destino: ${p.name} recebeu uma chance extra de tirar 6.`);
   } else {
     state.dice = 1 + Math.floor(Math.random() * 6);
   }
@@ -465,11 +475,13 @@ function rollDiceInternal(state) {
       state.dice = 0;
       pushEvent(state, `${p.name} tirou 6 e não pode andar: joga de novo!`);
     } else {
+      p.stuckTurns = (p.stuckTurns || 0) + 1;
+      if (p.stuckTurns >= 3) p.pitySix = true;
       state.stuckSince = Date.now();
       pushEvent(state, `${p.name} tirou ${state.dice} e não pode andar.`);
+      if (p.pitySix) pushEvent(state, `A sorte está prestes a virar para ${p.name}: o próximo dado terá chance aumentada de 6.`);
     }
   }
-}
 var AUTO_PASS_MS = 4000;
 function applyAutoPass(state) {
   if (state.phase !== "playing" || state.awaiting !== "move")
@@ -518,6 +530,10 @@ async function loadRoom(ctx, code) {
       p.pomba = [false, false, false, false];
     if (typeof p.morteArmed !== "boolean")
       p.morteArmed = false;
+    if (typeof p.stuckTurns !== "number")
+      p.stuckTurns = 0;
+    if (typeof p.pitySix !== "boolean")
+      p.pitySix = false;
   }
   if (state.lastMove && typeof state.lastMove.fog !== "boolean")
     state.lastMove.fog = false;
@@ -573,7 +589,9 @@ function newPlayer(pid, name, avatar, glyph, dieId) {
     powerUsed: false,
     peek: null,
     pomba: [false, false, false, false],
-    morteArmed: false
+    morteArmed: false,
+    stuckTurns: 0,
+    pitySix: false
   };
 }
 function cleanName(name) {
@@ -704,6 +722,8 @@ var Actions = {
         p.peek = null;
         p.pomba = [false, false, false, false];
         p.morteArmed = false;
+        p.stuckTurns = 0;
+        p.pitySix = false;
       });
       state.choice = null;
       const mode = MODES[state.mode];
@@ -852,6 +872,8 @@ var Actions = {
         p.peek = null;
         p.pomba = [false, false, false, false];
         p.morteArmed = false;
+        p.stuckTurns = 0;
+        p.pitySix = false;
       });
       state.choice = null;
       const mode = MODES[state.mode];
