@@ -128,7 +128,9 @@ var playerSchema = z.object({
   pomba: z.array(z.boolean()),
   morteArmed: z.boolean(),
   stuckTurns: z.number().default(0),
-  pitySix: z.boolean().default(false)
+  pitySix: z.boolean().default(false),
+  sixStreak: z.number().default(0),
+  mysticReady: z.boolean().default(false)
 });
 var stateSchema = z.object({
   phase: z.enum(["lobby", "playing", "over"]),
@@ -466,6 +468,15 @@ function rollDiceInternal(state) {
   } else {
     state.dice = 1 + Math.floor(Math.random() * 6);
   }
+  if (state.dice === 6) {
+    if (p.sixStreak >= 1 && powerForDie(p.dieId)) {
+      p.mysticReady = true;
+      pushEvent(state, `Despertar Místico: dois 6 consecutivos despertaram o poder do dado de ${p.name}!`);
+    }
+    p.sixStreak = (p.sixStreak || 0) + 1;
+  } else {
+    p.sixStreak = 0;
+  }
   state.movable = computeMovable(p, state.dice);
   state.awaiting = "move";
   state.turnDeadline = 0;
@@ -534,6 +545,10 @@ async function loadRoom(ctx, code) {
       p.stuckTurns = 0;
     if (typeof p.pitySix !== "boolean")
       p.pitySix = false;
+    if (typeof p.sixStreak !== "number")
+      p.sixStreak = 0;
+    if (typeof p.mysticReady !== "boolean")
+      p.mysticReady = false;
   }
   if (state.lastMove && typeof state.lastMove.fog !== "boolean")
     state.lastMove.fog = false;
@@ -591,7 +606,9 @@ function newPlayer(pid, name, avatar, glyph, dieId) {
     pomba: [false, false, false, false],
     morteArmed: false,
     stuckTurns: 0,
-    pitySix: false
+    pitySix: false,
+    sixStreak: 0,
+    mysticReady: false
   };
 }
 function cleanName(name) {
@@ -724,6 +741,8 @@ var Actions = {
         p.morteArmed = false;
         p.stuckTurns = 0;
         p.pitySix = false;
+        p.sixStreak = 0;
+        p.mysticReady = false;
       });
       state.choice = null;
       const mode = MODES[state.mode];
@@ -1069,8 +1088,8 @@ var Actions = {
       const power = powerForDie(current.dieId);
       if (!power)
         throw new Error("Seu dado equipado não tem poder. Equipe um dado místico antes da partida.");
-      if (current.powerUsed)
-        throw new Error("O poder do seu dado já foi usado nesta partida.");
+      if (current.powerUsed && !current.mysticReady)
+        throw new Error("O poder do seu dado já foi usado nesta partida. Tire dois 6 consecutivos para despertá-lo novamente.");
       const ti = args.token ?? -1;
       if (power === "sacerdotisa") {
         if (state.awaiting !== "roll")
@@ -1177,6 +1196,8 @@ var Actions = {
           pushEvent(state, captured.length > 0 ? `O avanço de Sekhmet capturou uma peça! ${current.name} segue na vez e rola o dado.` : `O avanço terminou no centro: ${current.name} segue na vez e rola o dado.`);
         }
       }
+      current.mysticReady = false;
+      current.powerUsed = true;
       state.seq += 1;
       await maybeRecordStats(ctx, state);
       const version = await saveRoom(ctx, row, state);
