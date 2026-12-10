@@ -501,20 +501,9 @@ function rollDiceInternal(state) {
   }
 }
 function applyAutoPass(state) {
-  if (state.phase !== "playing" || !state.turnDeadline)
-    return;
-  if (Date.now() < state.turnDeadline)
-    return;
-  const p = state.players[state.turn];
-  if (!p)
-    return;
-  state.turnDeadline = 0;
-  state.stuckSince = 0;
-  if (p.morteArmed)
-    p.morteArmed = false;
-  state.choice = null;
-  pushEvent(state, `A vez de ${p.name} passou: 15 segundos sem concluir a jogada.`);
-  nextTurn(state);
+  // A vez nunca é encerrada por tempo. O jogador mantém o turno
+  // até concluir a jogada ou escolher passar quando não houver movimento.
+  return;
 }
 async function loadRoom(ctx, code) {
   const db = ctx.db();
