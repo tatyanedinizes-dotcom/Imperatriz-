@@ -19,3 +19,43 @@ hr{border-color:#a9795538!important}
 *{scrollbar-color:#754052 #150d13;scrollbar-width:thin}
 @media(hover:hover){button:not(:disabled):hover,[role="button"]:not([aria-disabled="true"]):hover{filter:brightness(1.15)!important;box-shadow:0 8px 24px #0009,0 0 0 1px #d7ad624d!important}}
 @media(max-width:600px){[data-generated-space-root]{overflow-x:hidden!important}button{min-height:40px}}
+
+
+/* Imperatriz · revisão visual de alto contraste */
+:root{
+  --imp-ink:#09060d;--imp-panel:#1b1020;--imp-panel2:#2b1224;
+  --imp-wine:#941b46;--imp-red:#d23a68;--imp-gold:#edc56b;
+  --imp-cream:#fff0df;--imp-violet:#8e64c8;
+}
+body{
+  background:
+    radial-gradient(ellipse at 50% 0%,#8d245044,transparent 42%),
+    radial-gradient(ellipse at 8% 85%,#5a319044,transparent 38%),
+    radial-gradient(ellipse at 95% 70%,#a52b4b22,transparent 36%),
+    #09060d!important;
+}
+[data-generated-space-root]{
+  min-height:100dvh!important;
+  background:transparent!important;
+}
+[data-generated-space-root] [class*="rounded-3xl"],
+[data-generated-space-root] [class*="rounded-[2rem]"],
+[data-generated-space-root] [class*="rounded-2xl"]{
+  border-color:#d6a64b66!important;
+  box-shadow:0 14px 36px #000a,inset 0 1px #fff2!important;
+}
+[data-generated-space-root] button:not(:disabled){
+  border-color:#e4bd70a6!important;
+}
+[data-generated-space-root] button:focus-visible{
+  outline:2px solid #f4d78d!important;
+  outline-offset:3px!important;
+}
+svg[aria-label="Tabuleiro de ludo"]{
+  filter:drop-shadow(0 14px 24px #000b) drop-shadow(0 0 12px #9c3d6c44);
+}
+@media(max-width:600px){
+  [data-generated-space-root]{
+    padding-bottom:env(safe-area-inset-bottom)!important;
+  }
+}
