@@ -1,0 +1,24 @@
+/* Imperatriz — tabuleiro redesenhado */
+svg[aria-label="Tabuleiro de ludo"] {
+  overflow: visible;
+  filter: drop-shadow(0 12px 24px rgba(0,0,0,.32));
+}
+.imperatriz-track-cell {
+  transition: filter .18s ease, stroke-width .18s ease, opacity .18s ease;
+}
+.board-token.token-movable {
+  filter: drop-shadow(0 0 7px rgba(242,201,109,.72));
+}
+.board-token.token-movable circle {
+  animation: imperatriz-piece-ready 1.35s ease-in-out infinite;
+}
+.path-glow { filter: drop-shadow(0 0 5px rgba(242,201,109,.9)); }
+.dest-ring { filter: drop-shadow(0 0 6px rgba(255,233,168,.9)); }
+@keyframes imperatriz-piece-ready {
+  0%,100% { opacity: .78; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .board-token.token-movable circle { animation: none; }
+  .imperatriz-track-cell { transition: none; }
+}
