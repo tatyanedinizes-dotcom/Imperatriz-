@@ -1,87 +1,18 @@
-/* PERFIL DA IMPERATRIZ — correção de visibilidade em telemóveis */
-[data-generated-space-root] main>section.mt-5{
-  display:block!important;visibility:visible!important;opacity:1!important;
-  position:relative!important;isolation:isolate!important;overflow:visible!important;
-  box-sizing:border-box!important;margin:12px 0 18px!important;
-  padding:12px!important;border:1px solid rgba(238,207,145,.72)!important;
-  border-radius:23px!important;
-  background:radial-gradient(ellipse at 50% 0%,rgba(180,111,151,.22),transparent 58%),linear-gradient(145deg,#302137,#17101f 78%)!important;
-  box-shadow:0 16px 38px #0009,inset 0 1px #fff3!important;
-}
-[data-generated-space-root] main>section.mt-5>.familiar-frame,
-[data-generated-space-root] main>section.mt-5 .familiar-frame{
-  display:block!important;visibility:visible!important;opacity:1!important;
-  width:100%!important;max-width:none!important;
-  height:clamp(112px,28vw,170px)!important;min-height:112px!important;
-  margin:0 0 12px!important;overflow:hidden!important;
-}
-[data-generated-space-root] main>section.mt-5>div.flex.items-start.justify-between{
-  display:grid!important;grid-template-columns:minmax(58px,1fr) minmax(0,1.5fr) minmax(58px,1fr)!important;
-  align-items:center!important;justify-content:stretch!important;gap:8px!important;
-  width:100%!important;min-height:190px!important;margin:0!important;padding:14px 7px!important;
-  box-sizing:border-box!important;overflow:visible!important;
-  border:1px solid rgba(238,207,145,.34)!important;border-radius:18px!important;
-  background:linear-gradient(145deg,rgba(8,6,13,.72),rgba(44,29,48,.82))!important;
-}
-[data-generated-space-root] main>section.mt-5>div.flex.items-start.justify-between>div{
-  min-width:0!important;visibility:visible!important;opacity:1!important;
-}
-[data-generated-space-root] main>section.mt-5>div.flex.items-start.justify-between>div:nth-child(2){
-  display:flex!important;flex-direction:column!important;align-items:center!important;
-  justify-content:center!important;gap:0!important;position:relative!important;z-index:2!important;
-  min-width:0!important;overflow:visible!important;
-}
-[data-generated-space-root] main>section.mt-5 button[aria-label="Trocar avatar"]{
-  display:block!important;visibility:visible!important;opacity:1!important;
-  width:clamp(86px,25vw,112px)!important;height:clamp(86px,25vw,112px)!important;
-  min-width:86px!important;min-height:86px!important;padding:0!important;
-  border:3px solid #f3d99a!important;border-radius:50%!important;
-  background:#211629!important;box-shadow:0 0 0 5px #a879a044,0 0 28px #e6c27b77!important;
-  overflow:hidden!important;
-}
-[data-generated-space-root] main>section.mt-5 button[aria-label="Trocar avatar"] img,
-[data-generated-space-root] main>section.mt-5 button[aria-label="Trocar avatar"] svg{
-  display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
-}
-[data-generated-space-root] main>section.mt-5 button[aria-label="Trocar avatar"]+*{visibility:visible!important}
-[data-generated-space-root] main>section.mt-5 #nome{
-  display:block!important;visibility:visible!important;opacity:1!important;
-  width:100%!important;max-width:180px!important;min-width:0!important;
-  margin:10px auto 0!important;text-align:center!important;
-  color:#fff0d6!important;font-size:clamp(18px,5vw,25px)!important;
-}
-[data-generated-space-root] main>section.mt-5 #nome+ p{
-  display:block!important;visibility:visible!important;opacity:1!important;
-  max-width:100%!important;margin:5px auto 0!important;
-  color:#f3d99a!important;font-size:13px!important;font-weight:900!important;
-  line-height:1.35!important;text-align:center!important;white-space:normal!important;
-}
-[data-generated-space-root] main>section.mt-5 [aria-label="Progresso pro próximo nível"]{
-  display:block!important;visibility:visible!important;opacity:1!important;
-  width:min(100%,160px)!important;height:9px!important;margin:8px auto 0!important;
-  border:1px solid #e8cd9155!important;border-radius:20px!important;
-}
-[data-generated-space-root] main>section.mt-5>div.flex.items-start.justify-between>div:first-child,
-[data-generated-space-root] main>section.mt-5>div.flex.items-start.justify-between>div:last-child{
-  display:flex!important;flex-direction:column!important;align-items:center!important;
-  justify-content:center!important;gap:12px!important;padding:0!important;
-}
-[data-generated-space-root] main>section.mt-5>div.flex.items-start.justify-between>div:first-child button,
-[data-generated-space-root] main>section.mt-5>div.flex.items-start.justify-between>div:last-child button{
-  display:flex!important;visibility:visible!important;opacity:1!important;
-  width:100%!important;min-width:0!important;min-height:58px!important;
-  align-items:center!important;justify-content:center!important;
-}
-[data-generated-space-root] main button[aria-label="Meu perfil e avatar"]{
-  border-color:#e8cd91!important;color:#ffe8b5!important;
-}
-@media(max-width:390px){
- [data-generated-space-root] main>section.mt-5{padding:9px!important}
- [data-generated-space-root] main>section.mt-5>div.flex.items-start.justify-between{
-  grid-template-columns:minmax(50px,.8fr) minmax(0,1.5fr) minmax(50px,.8fr)!important;
-  gap:5px!important;padding:11px 4px!important;min-height:176px!important
- }
- [data-generated-space-root] main>section.mt-5 button[aria-label="Trocar avatar"]{
-  width:82px!important;height:82px!important;min-width:82px!important;min-height:82px!important
- }
-}
+/* HOTFIX PERFIL — prioridade máxima e foco no primeiro ecrã */
+[data-generated-space-root] main > section.mt-5{display:flex!important;flex-direction:column!important;gap:12px!important;visibility:visible!important;opacity:1!important;overflow:visible!important;margin:12px auto!important;padding:12px!important;border:1px solid #e8c879!important;border-radius:22px!important;background:linear-gradient(145deg,#2c1b31,#100d18)!important;box-shadow:0 12px 30px #000b!important}
+[data-generated-space-root] main > section.mt-5 > button.familiar-frame{display:none!important}
+[data-generated-space-root] main > section.mt-5 > div.flex.items-start.justify-between{display:grid!important;grid-template-columns:64px minmax(0,1fr) 64px!important;gap:8px!important;align-items:center!important;justify-content:stretch!important;min-height:180px!important;padding:12px 6px!important;margin:0!important;border:1px solid #e8c87988!important;border-radius:18px!important;background:#0b0812!important;overflow:visible!important}
+[data-generated-space-root] main > section.mt-5 > div.flex.items-start.justify-between > div{display:flex!important;visibility:visible!important;opacity:1!important;min-width:0!important}
+[data-generated-space-root] main > section.mt-5 > div.flex.items-start.justify-between > div:nth-child(2){flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important}
+[data-generated-space-root] main > section.mt-5 button[aria-label="Trocar avatar"]{display:block!important;visibility:visible!important;opacity:1!important;width:100px!important;height:100px!important;min-width:100px!important;min-height:100px!important;padding:0!important;border:3px solid #f2d48e!important;border-radius:50%!important;overflow:hidden!important;background:#211629!important;box-shadow:0 0 0 5px #9b6b9b66,0 0 25px #e8c87988!important}
+[data-generated-space-root] main > section.mt-5 button[aria-label="Trocar avatar"] *{visibility:visible!important;opacity:1!important}
+[data-generated-space-root] main > section.mt-5 #nome{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:180px!important;margin:8px auto 0!important;text-align:center!important;color:#fff!important;font-size:23px!important}
+[data-generated-space-root] main > section.mt-5 #nome + p{display:block!important;visibility:visible!important;opacity:1!important;color:#f2d48e!important;text-align:center!important;font-size:14px!important;font-weight:900!important;margin:3px auto!important;white-space:normal!important}
+[data-generated-space-root] main > section.mt-5 [aria-label="Progresso pro próximo nível"]{display:block!important;visibility:visible!important;opacity:1!important;width:150px!important;height:10px!important;margin:5px auto!important;background:#42334c!important;border:1px solid #e8c879!important}
+[data-generated-space-root] main > section.mt-5 > div.flex.items-start.justify-between > div:first-child,
+[data-generated-space-root] main > section.mt-5 > div.flex.items-start.justify-between > div:last-child{flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;padding:0!important}
+[data-generated-space-root] main > section.mt-5 > div.flex.items-start.justify-between > div:first-child button,
+[data-generated-space-root] main > section.mt-5 > div.flex.items-start.justify-between > div:last-child button{display:flex!important;visibility:visible!important;opacity:1!important;width:100%!important;min-height:55px!important;justify-content:center!important}
+[data-generated-space-root] main > section.mt-5 > div.flex.items-start.justify-between > div:nth-child(2) > div > span:first-child{position:absolute!important;top:-10px!important;left:50%!important;transform:translateX(-50%)!important;z-index:5!important;display:flex!important;visibility:visible!important;background:#f2c96d!important;color:#321b0b!important;padding:3px 12px!important;border-radius:20px!important;font-size:13px!important;font-weight:900!important;white-space:nowrap!important}
+[data-generated-space-root] main > section.mt-5 > div.flex.items-start.justify-between > div:nth-child(2) > div{position:relative!important;margin-top:8px!important}
+@media(max-width:390px){[data-generated-space-root] main > section.mt-5 > div.flex.items-start.justify-between{grid-template-columns:52px minmax(0,1fr) 52px!important;gap:4px!important;padding:10px 3px!important}[data-generated-space-root] main > section.mt-5 button[aria-label="Trocar avatar"]{width:88px!important;height:88px!important;min-width:88px!important;min-height:88px!important}}
