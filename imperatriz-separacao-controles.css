@@ -1,0 +1,67 @@
+/* FIX DEFINITIVO — separar controles dos jogadores da área do tabuleiro */
+[data-generated-space-root] .flex.h-full.flex-col:has(> div.min-h-0.w-full.flex-1){
+  display:grid!important;
+  grid-template-rows:minmax(58px,auto) minmax(0,1fr) minmax(58px,auto)!important;
+  gap:clamp(7px,1.4vh,12px)!important;
+  height:100%!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+}
+[data-generated-space-root] .flex.h-full.flex-col:has(> div.min-h-0.w-full.flex-1) > div.flex.min-h-\[56px\]{
+  position:relative!important;
+  z-index:8!important;
+  flex:none!important;
+  min-height:58px!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:3px 8px!important;
+  background:linear-gradient(90deg,rgba(13,9,20,.96),rgba(40,25,48,.94),rgba(13,9,20,.96))!important;
+  border:1px solid rgba(232,207,126,.38)!important;
+  border-radius:16px!important;
+  box-shadow:0 5px 16px #0008,inset 0 1px #fff2!important;
+}
+[data-generated-space-root] .flex.h-full.flex-col:has(> div.min-h-0.w-full.flex-1) > div.min-h-0.w-full.flex-1{
+  position:relative!important;
+  z-index:1!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  margin:0!important;
+  padding:clamp(2px,1vw,8px)!important;
+  overflow:hidden!important;
+  contain:layout paint!important;
+  isolation:isolate!important;
+}
+[data-generated-space-root] .flex.h-full.flex-col:has(> div.min-h-0.w-full.flex-1) > div.min-h-0.w-full.flex-1 svg[aria-label="Tabuleiro de ludo"]{
+  display:block!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  aspect-ratio:1/1!important;
+  flex:none!important;
+  overflow:hidden!important;
+}
+[data-generated-space-root] .flex.h-full.flex-col:has(> div.min-h-0.w-full.flex-1) > div.flex.min-h-\[56px\] .dice-btn{
+  position:relative!important;
+  z-index:2!important;
+  transform-origin:center!important;
+}
+[data-generated-space-root] .flex.h-full.flex-col:has(> div.min-h-0.w-full.flex-1) > div.flex.min-h-\[56px\] button[aria-label^="Mandar carinha"],
+[data-generated-space-root] .flex.h-full.flex-col:has(> div.min-h-0.w-full.flex-1) > div.flex.min-h-\[56px\] button[aria-label^="Ver cartão"]{
+  position:relative!important;
+  z-index:3!important;
+}
+@media(max-height:650px){
+ [data-generated-space-root] .flex.h-full.flex-col:has(> div.min-h-0.w-full.flex-1){gap:4px!important;grid-template-rows:minmax(52px,auto) minmax(0,1fr) minmax(52px,auto)!important}
+ [data-generated-space-root] .flex.h-full.flex-col:has(> div.min-h-0.w-full.flex-1) > div.flex.min-h-\[56px\]{min-height:52px!important;padding:1px 5px!important}
+}
+@media(max-width:380px){
+ [data-generated-space-root] .flex.h-full.flex-col:has(> div.min-h-0.w-full.flex-1) > div.flex.min-h-\[56px\]{gap:3px!important;padding-inline:3px!important}
+}
