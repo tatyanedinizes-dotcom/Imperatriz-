@@ -1,0 +1,16 @@
+/* Imperatriz audiovisual effects */
+#imperatriz-av-control{position:fixed;right:14px;top:14px;z-index:99999;display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid rgba(232,200,121,.38);border-radius:14px;background:linear-gradient(145deg,rgba(35,29,47,.96),rgba(10,13,23,.96));box-shadow:0 8px 26px #0009;backdrop-filter:blur(14px);color:#f5e8ca;font:600 11px Manrope,system-ui,sans-serif}
+#imperatriz-av-control button{border:0;background:transparent;color:#f3d48f;font:700 12px Manrope,system-ui,sans-serif;cursor:pointer;padding:4px 2px}
+#imperatriz-av-control button.off{color:#aaa}
+#imperatriz-av-control input{width:62px;accent-color:#d6ad66;cursor:pointer}
+.imperatriz-vfx{position:fixed;z-index:99990;width:1px;height:1px;pointer-events:none;transform:translate(-50%,-50%)}
+.imperatriz-vfx:before{content:"";position:absolute;width:18px;height:18px;left:-9px;top:-9px;border-radius:50%;background:radial-gradient(circle,#fff8d8 0%,#e8c879 28%,rgba(195,114,181,.35) 58%,transparent 75%);animation:imp-flash .65s ease-out forwards}
+.imperatriz-vfx i{position:absolute;left:0;top:0;width:5px;height:13px;border-radius:5px;background:linear-gradient(#fff4c4,#d6a5ff);box-shadow:0 0 9px #e6c6ff;transform:rotate(var(--a)) translateY(calc(-1 * var(--d)));animation:imp-spark .72s cubic-bezier(.15,.7,.25,1) forwards}
+.imperatriz-vfx.capture:before{background:radial-gradient(circle,#fff 0%,#ffb1a7 25%,rgba(202,55,90,.5) 60%,transparent 76%)}
+.imperatriz-vfx.fusion:before{width:30px;height:30px;left:-15px;top:-15px;background:radial-gradient(circle,#fff 0%,#fff0a8 24%,#c88dff 55%,transparent 78%);animation:imp-flash .9s ease-out forwards}
+.imperatriz-vfx.fusion i{height:20px;background:linear-gradient(#fff,#e8c879,#b18cff);box-shadow:0 0 13px #d7b6ff}
+.imperatriz-vfx.win i{height:22px;background:linear-gradient(#fff,#f7d46e)}
+@keyframes imp-flash{0%{opacity:0;transform:scale(.25)}22%{opacity:1;transform:scale(2.4)}100%{opacity:0;transform:scale(5.5)}}
+@keyframes imp-spark{0%{opacity:0;translate:0 0;scale:.5}18%{opacity:1}100%{opacity:0;translate:0 calc(-1 * var(--d));scale:.15}}
+@media(max-width:600px){#imperatriz-av-control{top:auto;bottom:84px;right:10px;padding:6px 8px}#imperatriz-av-control input{width:48px}}
+@media(prefers-reduced-motion:reduce){.imperatriz-vfx i,.imperatriz-vfx:before{animation-duration:.01ms!important}}
