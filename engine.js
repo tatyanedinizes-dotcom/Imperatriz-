@@ -205,12 +205,13 @@ function computeMovable(p, dice) {
   });
   return out;
 }
+var TURN_TIMEOUT_MS = 15000;
 function startTurn(state, idx) {
   state.turn = idx;
   state.awaiting = "roll";
   state.dice = 0;
   state.movable = [];
-  state.turnDeadline = 0;
+  state.turnDeadline = Date.now() + TURN_TIMEOUT_MS;
   state.stuckSince = 0;
   const np = state.players[idx];
   if (np && np.pomba.some(Boolean)) {
@@ -436,12 +437,12 @@ function applyMove(state, ti) {
   if (state.choice) {
     state.awaiting = "choice";
     state.movable = [];
-    state.turnDeadline = 0;
+    state.turnDeadline = Date.now() + TURN_TIMEOUT_MS;
   } else if (extra) {
     state.awaiting = "roll";
     state.dice = 0;
     state.movable = [];
-    state.turnDeadline = 0;
+    state.turnDeadline = Date.now() + TURN_TIMEOUT_MS;
     if (!special) {
       if (dice === 6)
         pushEvent(state, `${p.name} tirou 6: joga de novo!`);
@@ -484,7 +485,7 @@ function rollDiceInternal(state) {
   }
   state.movable = computeMovable(p, state.dice);
   state.awaiting = "move";
-  state.turnDeadline = 0;
+  state.turnDeadline = Date.now() + TURN_TIMEOUT_MS;
   if (state.movable.length === 0) {
     if (state.dice === 6) {
       state.awaiting = "roll";
@@ -501,19 +502,19 @@ function rollDiceInternal(state) {
 }
 var AUTO_PASS_MS = 3000;
 function applyAutoPass(state) {
-  if (state.phase !== "playing" || state.awaiting !== "move")
+  if (state.phase !== "playing" || !state.turnDeadline)
     return;
-  if (state.movable.length > 0 || state.stuckSince <= 0)
-    return;
-  if (Date.now() - state.stuckSince < AUTO_PASS_MS)
+  if (Date.now() < state.turnDeadline)
     return;
   const p = state.players[state.turn];
-  state.stuckSince = 0;
   if (!p)
     return;
+  state.turnDeadline = 0;
+  state.stuckSince = 0;
   if (p.morteArmed)
     p.morteArmed = false;
-  pushEvent(state, `A vez de ${p.name} passou: não podia andar.`);
+  state.choice = null;
+  pushEvent(state, `A vez de ${p.name} passou: 15 segundos sem concluir a jogada.`);
   nextTurn(state);
 }
 async function loadRoom(ctx, code) {
@@ -529,7 +530,6 @@ async function loadRoom(ctx, code) {
   state.choice ??= null;
   if (state.choice && typeof state.choice.extra !== "boolean")
     state.choice.extra = false;
-  state.turnDeadline = 0;
   if (typeof state.stuckSince !== "number")
     state.stuckSince = 0;
   for (const p of state.players) {
@@ -1029,7 +1029,7 @@ var Actions = {
         state.awaiting = "roll";
         state.dice = 0;
         state.movable = [];
-        state.turnDeadline = 0;
+        state.turnDeadline = Date.now() + TURN_TIMEOUT_MS;
         pushEvent(state, captured.length > 0 ? `Capturou: ${current.name} joga de novo!` : `${current.name} joga de novo!`);
       } else {
         nextTurn(state);
