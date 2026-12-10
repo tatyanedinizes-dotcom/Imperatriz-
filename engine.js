@@ -50,7 +50,7 @@ var SLOTS_BY_COUNT = {
   6: [0, 1, 2, 3, 4, 5]
 };
 var STARTS6 = [0, 8, 17, 26, 34, 43];
-var STARTS4 = [39, 13, 26, 0]; // Saídas alinhadas ao sentido horário do percurso.
+var STARTS4 = [0, 13, 26, 39]; // Saídas alinhadas às pistas de chegada e ao sentido horário.
 var START_COINS = 800;
 var BET = 500;
 var WIN_GEMS = 10;
