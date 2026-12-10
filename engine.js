@@ -278,10 +278,13 @@ function resolveLanding(state, p, ti, captured) {
       const art = tokenArtifact(op.glyph);
       pushEvent(state, `${art.name}: a peça de ${op.name} voltou pra saída!`);
     }
+    const captureCoins = hereIdx.length * 5;
+    p.coins += captureCoins;
+    pushEvent(state, `${p.name} ganhou +${captureCoins} moedas pela captura!`);
     if (tokenArtifact(p.glyph)?.kind === "tesouro") {
       p.coins += 25;
       const art = tokenArtifact(p.glyph);
-      pushEvent(state, `${art.name}: ${p.name} ganhou +25 moedas pela captura!`);
+      pushEvent(state, `${art.name}: ${p.name} ganhou +25 moedas extras pela captura!`);
     }
     captured.push(op.pid);
     extra = true;
