@@ -14,3 +14,33 @@
 @keyframes imp-spark{0%{opacity:0;translate:0 0;scale:.5}18%{opacity:1}100%{opacity:0;translate:0 calc(-1 * var(--d));scale:.15}}
 @media(max-width:600px){#imperatriz-av-control{top:auto;bottom:84px;right:10px;padding:6px 8px}#imperatriz-av-control input{width:48px}}
 @media(prefers-reduced-motion:reduce){.imperatriz-vfx i,.imperatriz-vfx:before{animation-duration:.01ms!important}}
+
+
+/* FIX: controle de áudio fora da área dos avatares e das peças */
+#imperatriz-av-control{
+  top:calc(env(safe-area-inset-top, 0px) + 10px)!important;
+  right:12px!important;
+  bottom:auto!important;
+  left:auto!important;
+  z-index:30!important;
+  opacity:.88;
+  transform:scale(.92);
+  transform-origin:top right;
+}
+#imperatriz-av-control:focus-within{opacity:1;transform:scale(1)}
+@media(max-width:600px){
+  #imperatriz-av-control{
+    top:calc(env(safe-area-inset-top, 0px) + 8px)!important;
+    right:8px!important;
+    bottom:auto!important;
+    left:auto!important;
+    padding:4px 7px!important;
+    gap:5px!important;
+    border-radius:11px!important;
+    background:rgba(12,10,19,.78)!important;
+    box-shadow:0 3px 12px #0007!important;
+    transform:scale(.82)!important;
+    transform-origin:top right!important;
+  }
+  #imperatriz-av-control input{width:42px!important}
+}
