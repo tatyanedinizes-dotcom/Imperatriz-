@@ -1,0 +1,106 @@
+/* IMPERATRIZ DELUXE — camada de acabamento visual, sem alterar regras ou dados */
+:root{
+  --impx-bg:#09070e;
+  --impx-ink:#f8eddf;
+  --impx-gold:#f0d18a;
+  --impx-gold-soft:rgba(240,209,138,.42);
+  --impx-violet:#9b78d0;
+  --impx-wine:#762748;
+}
+html,body{background-color:var(--impx-bg)!important}
+[data-generated-space-root]{isolation:isolate}
+[data-generated-space-root] main{color:var(--impx-ink)}
+/* Cabeçalho da partida: controles em faixa própria, nunca sobre o avatar/tabuleiro */
+[data-generated-space-root] .pt-safe{
+  position:relative!important;z-index:30!important;
+  display:flex!important;align-items:center!important;
+  min-height:54px!important;padding-top:max(8px,env(safe-area-inset-top))!important;
+  padding-bottom:7px!important;gap:8px!important;
+}
+[data-generated-space-root] .pt-safe>span:last-child{
+  display:flex!important;align-items:center!important;gap:8px!important;
+  flex:0 0 auto!important;position:relative!important;z-index:31!important;
+}
+[data-generated-space-root] button[aria-label*="som de moeda"]{
+  position:relative!important;z-index:32!important;
+  width:42px!important;height:42px!important;min-width:42px!important;
+  border:1px solid var(--impx-gold-soft)!important;border-radius:14px!important;
+  color:var(--impx-gold)!important;
+  background:linear-gradient(145deg,#35243b,#140f1b)!important;
+  box-shadow:0 5px 16px #0009,inset 0 1px #fff3,0 0 12px #d8b66d18!important;
+}
+[data-generated-space-root] button[aria-label*="som de moeda"]:active{transform:scale(.94)!important}
+/* Tabuleiro: moldura limpa, profundidade e leitura */
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"]{
+  display:block!important;max-width:min(100%,760px)!important;
+  margin-inline:auto!important;overflow:visible!important;
+  filter:drop-shadow(0 18px 26px #000c) drop-shadow(0 0 13px #9a6acb25)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] [role="button"]{cursor:pointer}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] [role="button"]:focus-visible{
+  outline:3px solid var(--impx-gold)!important;outline-offset:3px!important;
+}
+/* Dados 3D: pips maiores, acabamento de obsidiana e impacto */
+[data-generated-space-root] .dice-btn{
+  border:1px solid #f4d99b!important;border-radius:19%!important;
+  box-shadow:inset 2px 2px 4px #fff7,inset -5px -6px 9px #000b,
+    0 3px 0 #090710,0 7px 0 #30213b,0 13px 22px #000c,
+    0 0 0 1px #e6c98266!important;
+  transform:perspective(380px) rotateX(5deg) rotateY(-5deg)!important;
+  isolation:isolate!important;
+}
+[data-generated-space-root] .dice-btn:before{
+  content:""!important;position:absolute!important;inset:5px!important;
+  border:1px solid #f5dfb26b!important;border-radius:14%!important;
+  background:linear-gradient(145deg,#fff2,transparent 48%,#0004)!important;
+  pointer-events:none!important;z-index:0!important;
+}
+[data-generated-space-root] .dice-btn .dice-pips{
+  width:70%!important;height:70%!important;gap:7%!important;z-index:2!important;
+}
+[data-generated-space-root] .dice-btn .dice-pip{
+  background:radial-gradient(circle at 30% 25%,#fff8df 0%,#f1d38d 36%,#b77d42 76%,#694328 100%)!important;
+  box-shadow:inset 0 1px 2px #fff9,inset 0 -2px 3px #58391f99,0 1px 3px #000b,0 0 5px #f4d28a55!important;
+}
+[data-generated-space-root] .dice-btn.rolling{animation:imp-deluxe-roll .19s ease-in-out infinite!important}
+[data-generated-space-root] .dice-btn.landing{animation:imp-deluxe-impact .55s cubic-bezier(.16,.84,.24,1.15)!important}
+@keyframes imp-deluxe-roll{
+  0%{transform:perspective(380px) translateY(-2px) rotateX(12deg) rotateY(-13deg) rotateZ(-5deg) scale(.96)}
+  50%{transform:perspective(380px) translateY(-7px) rotateX(-12deg) rotateY(14deg) rotateZ(5deg) scale(1.07)}
+  100%{transform:perspective(380px) translateY(-2px) rotateX(12deg) rotateY(-13deg) rotateZ(-5deg) scale(.96)}
+}
+@keyframes imp-deluxe-impact{
+  0%{transform:perspective(380px) translateY(-15px) rotateX(20deg) rotateY(17deg) scale(1.16);filter:brightness(1.65)}
+  60%{transform:perspective(380px) translateY(3px) rotateX(-6deg) rotateY(-5deg) scale(.93)}
+  100%{transform:perspective(380px) translateY(0) rotateX(5deg) rotateY(-5deg) scale(1)}
+}
+/* Peças clicáveis: brilho claro quando podem andar, sem alterar posição */
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .token-movable,
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] [data-movable="true"]{
+  filter:drop-shadow(0 0 7px #ffe6a5)!important;
+}
+/* Cartões e áreas de ação com contraste consistente */
+[data-generated-space-root] .stone-panel,
+[data-generated-space-root] .velvet-deep{
+  border:1px solid #d9b66d66!important;
+  box-shadow:0 15px 34px #0009,inset 0 1px #fff2!important;
+}
+[data-generated-space-root] .event-toast{
+  border:1px solid #e6c27b99!important;
+  background:linear-gradient(115deg,#4c1937,#24162f)!important;
+  box-shadow:0 9px 24px #000b,0 0 18px #d7ad6220!important;
+}
+[data-generated-space-root] button:focus-visible{
+  outline:2px solid #f4d78d!important;outline-offset:3px!important;
+}
+@media(max-width:420px){
+  [data-generated-space-root] .pt-safe{gap:5px!important;padding-inline:8px!important}
+  [data-generated-space-root] button[aria-label*="som de moeda"]{
+    width:38px!important;height:38px!important;min-width:38px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  [data-generated-space-root] .dice-btn,
+  [data-generated-space-root] .dice-btn.rolling,
+  [data-generated-space-root] .dice-btn.landing{animation:none!important;transition:none!important}
+}
