@@ -40,3 +40,21 @@ body{background:radial-gradient(ellipse at 50% -8%,#71304e 0,transparent 36%),ra
 [data-generated-space-root] button:active{transform:scale(.975)!important;filter:brightness(1.16)!important}
 @media(max-width:430px){[data-generated-space-root] main{padding:12px 11px 135px!important}[data-generated-space-root] main>section.mt-5{padding:9px!important}[data-generated-space-root] main>section.mt-5>div.flex.items-start.justify-between{grid-template-columns:.85fr 1.2fr .85fr!important;gap:5px!important;padding:9px 4px!important}[data-generated-space-root] main>section.mt-5>div.flex.items-start.justify-between>div:first-child button,[data-generated-space-root] main>section.mt-5>div.flex.items-start.justify-between>div:last-child button{min-height:56px!important}[data-generated-space-root] main>section.mt-4.flex.flex-col.gap-4>button{min-height:125px!important;padding:11px!important}[data-generated-space-root] main>div.mt-4.grid.grid-cols-3 button{min-height:84px!important}}
 @media(prefers-reduced-motion:reduce){[data-generated-space-root] *{animation:none!important;transition:none!important}}
+
+
+/* PATCH VISUAL — mercado, textos, dados e painel de classificação */
+[data-generated-space-root] main section.stone-panel{box-sizing:border-box;min-width:0}
+[data-generated-space-root] .imperatriz-die-market-card{min-width:0;min-height:250px;padding:12px!important;border:1px solid rgba(231,195,119,.38)!important;background:linear-gradient(150deg,#30233a 0%,#1b1423 58%,#100c16 100%)!important;box-shadow:0 12px 25px #0008,inset 0 1px #fff2!important;gap:10px!important}
+[data-generated-space-root] .imperatriz-die-market-card>span:first-child{height:142px!important;border:1px solid rgba(231,195,119,.26);background:radial-gradient(circle at 50% 35%,#60445e,#17101f 72%)!important}
+[data-generated-space-root] main section.stone-panel [role=tablist]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+[data-generated-space-root] main section.stone-panel [role=tablist] button{min-width:0!important;min-height:40px!important;padding:8px 5px!important;border:1px solid rgba(231,195,119,.26)!important;border-radius:12px!important;font-size:12px!important;line-height:1.15!important;white-space:normal!important}
+[data-generated-space-root] main section.stone-panel [aria-label="Filtrar por raridade"]{display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+[data-generated-space-root] main section.stone-panel [aria-label="Filtrar por raridade"] button{padding:7px 10px!important;line-height:1.2!important}
+[data-generated-space-root] .imperatriz-die-market-card b,[data-generated-space-root] main section.stone-panel h2,[data-generated-space-root] main section.stone-panel h3{overflow-wrap:anywhere!important;line-height:1.25!important}
+[data-generated-space-root] main section.stone-panel p{line-height:1.55!important}
+[data-generated-space-root] .dice-btn{width:76px!important;height:76px!important;min-width:76px!important;border-radius:18px!important;background:linear-gradient(145deg,#8b6a91 0%,#49304f 42%,#17101e 100%)!important;border:1px solid #f4dda1!important;box-shadow:inset 2px 2px 5px #fff8,inset -6px -7px 11px #000b,0 5px 0 #09070d,0 9px 0 #34223d,0 15px 24px #000c,0 0 18px #d5b16a33!important}
+[data-generated-space-root] .dice-btn .dice-pips{width:66%!important;height:66%!important;gap:9%!important}
+[data-generated-space-root] .dice-btn .dice-pip{width:100%!important;height:100%!important;border-radius:50%!important;background:radial-gradient(circle at 32% 25%,#fffdf2,#f2d89a 45%,#a8733f 100%)!important;box-shadow:inset 0 1px 2px #fff,0 2px 3px #0009!important}
+[data-generated-space-root] main section.stone-panel:has(>h2) ul{display:grid;gap:9px!important}
+[data-generated-space-root] main section.stone-panel:has(>h2) ul li{min-height:58px;align-items:center;border:1px solid rgba(231,195,119,.24);background:linear-gradient(100deg,#302238,#17111e)!important}
+@media(max-width:390px){[data-generated-space-root] .imperatriz-die-market-card{padding:9px!important;min-height:230px}[data-generated-space-root] .imperatriz-die-market-card>span:first-child{height:122px!important}[data-generated-space-root] .dice-btn{width:68px!important;height:68px!important;min-width:68px!important}}
