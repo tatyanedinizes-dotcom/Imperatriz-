@@ -575,3 +575,97 @@ main.max-w-xl input:focus-visible{
 [data-generated-space-root] .imperatriz-die-market-card>span:nth-child(2){width:100%}
 [data-generated-space-root] .imperatriz-die-market-card .dice-btn{box-shadow:0 9px 18px #0009,inset 0 2px 3px #fff6,inset 0 -5px 9px #0005!important}
 @media(max-width:380px){[data-generated-space-root] .imperatriz-die-market-card{padding:8px!important}}
+
+
+/* DADOS — acabamento definitivo: cubo de obsidiana facetada, legível e distinto */
+[data-generated-space-root] .dice-btn{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  border:1px solid #f1d59a!important;
+  border-radius:18%!important;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.25),transparent 25%),
+    linear-gradient(155deg,#6a4b70 0%,#30213e 34%,#171522 72%,#090b13 100%)!important;
+  box-shadow:
+    inset 2px 2px 3px #ffffff55,
+    inset -4px -5px 8px #000b,
+    0 3px 0 #090811,
+    0 7px 0 #30223d,
+    0 12px 20px #000b,
+    0 0 0 1px #e6c98288!important;
+  transform:perspective(300px) rotateX(7deg) rotateY(-7deg) rotateZ(-2deg)!important;
+  filter:drop-shadow(0 3px 4px #0009)!important;
+}
+[data-generated-space-root] .dice-btn:before{
+  content:""!important;
+  position:absolute!important;
+  inset:5px!important;
+  border:1px solid rgba(241,215,164,.55)!important;
+  border-radius:13%!important;
+  background:linear-gradient(145deg,#ffffff18,transparent 42%,#0003)!important;
+  box-shadow:inset 0 1px 3px #ffffff24!important;
+  pointer-events:none!important;
+  z-index:0!important;
+}
+[data-generated-space-root] .dice-btn:after{content:none!important}
+[data-generated-space-root] .dice-btn .dice-pips{
+  position:relative!important;
+  z-index:2!important;
+  display:grid!important;
+  grid-template-columns:repeat(3,1fr)!important;
+  grid-template-rows:repeat(3,1fr)!important;
+  align-items:center!important;
+  justify-items:center!important;
+  gap:5%!important;
+  width:67%!important;
+  height:67%!important;
+}
+[data-generated-space-root] .dice-btn .dice-pips span{
+  display:block!important;width:100%!important;height:100%!important;
+  background:transparent!important;
+}
+[data-generated-space-root] .dice-btn .dice-pips .dice-pip{
+  display:block!important;
+  width:100%!important;height:100%!important;
+  border-radius:50%!important;
+  background:radial-gradient(circle at 30% 25%,#fff8df 0%,#edcf8b 34%,#b77d42 72%,#694328 100%)!important;
+  box-shadow:inset 0 1px 2px #fff9,inset 0 -2px 3px #58391f99,0 1px 3px #000b,0 0 4px #f4d28a55!important;
+}
+[data-generated-space-root] .dice-btn .dice-sigil{
+  z-index:4!important;
+  right:4px!important;bottom:4px!important;
+  width:22%!important;height:22%!important;
+  min-width:12px!important;min-height:12px!important;
+  border-radius:50%!important;
+  background:linear-gradient(145deg,#17101e,#090810)!important;
+  border:1px solid currentColor!important;
+  box-shadow:0 1px 4px #000b,0 0 8px currentColor!important;
+}
+[data-generated-space-root] .dice-btn.rolling{
+  animation:imp-cube-roll .18s ease-in-out infinite!important;
+  filter:brightness(1.3) drop-shadow(0 0 12px #e8c87988)!important;
+}
+[data-generated-space-root] .dice-btn.landing{
+  animation:imp-cube-impact .58s cubic-bezier(.16,.84,.24,1.15)!important;
+}
+[data-generated-space-root] .dice-btn.inviting{
+  animation:imp-cube-aura 2s ease-in-out infinite!important;
+}
+@keyframes imp-cube-roll{
+  0%{transform:perspective(300px) translateY(-2px) rotateX(12deg) rotateY(-14deg) rotateZ(-9deg) scale(.96)}
+  50%{transform:perspective(300px) translateY(-7px) rotateX(-12deg) rotateY(15deg) rotateZ(9deg) scale(1.07)}
+  100%{transform:perspective(300px) translateY(-2px) rotateX(12deg) rotateY(-14deg) rotateZ(-9deg) scale(.96)}
+}
+@keyframes imp-cube-impact{
+  0%{transform:perspective(300px) translateY(-16px) rotateX(22deg) rotateY(18deg) rotateZ(13deg) scale(1.18);filter:brightness(1.8)}
+  58%{transform:perspective(300px) translateY(3px) rotateX(-7deg) rotateY(-6deg) rotateZ(-4deg) scale(.92)}
+  100%{transform:perspective(300px) translateY(0) rotateX(7deg) rotateY(-7deg) rotateZ(-2deg) scale(1)}
+}
+@keyframes imp-cube-aura{
+  0%,100%{box-shadow:inset 2px 2px 3px #ffffff55,inset -4px -5px 8px #000b,0 3px 0 #090811,0 7px 0 #30223d,0 12px 20px #000b,0 0 0 1px #e6c98288}
+  50%{box-shadow:inset 2px 2px 3px #ffffff66,inset -4px -5px 8px #000b,0 3px 0 #090811,0 7px 0 #30223d,0 12px 20px #000b,0 0 0 2px #f4d28a,0 0 18px #e8c87977}
+}
