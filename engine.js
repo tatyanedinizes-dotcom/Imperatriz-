@@ -50,6 +50,7 @@ var SLOTS_BY_COUNT = {
   6: [0, 1, 2, 3, 4, 5]
 };
 var STARTS6 = [0, 8, 17, 26, 34, 43];
+var STARTS4 = [39, 13, 26, 0]; // Saídas alinhadas ao sentido horário do percurso.
 var START_COINS = 800;
 var BET = 500;
 var WIN_GEMS = 10;
@@ -731,7 +732,7 @@ var Actions = {
       const count = state.players.length;
       state.players.forEach((p, i) => {
         p.slot = slots[i] ?? i;
-        p.start = count > 4 ? STARTS6[i] ?? 0 : p.slot * 13;
+        p.start = count > 4 ? STARTS6[i] ?? 0 : STARTS4[p.slot] ?? p.slot * 13;
         p.coins = START_COINS - BET;
         p.tokens = [-1, -1, -1, -1];
         p.rev = [false, false, false, false];
