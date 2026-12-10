@@ -135,3 +135,77 @@ h1{font-weight:800!important}
  [data-generated-space-root] .dice-btn{border-radius:12px!important}
 }
 @media(prefers-reduced-motion:reduce){[data-generated-space-root] *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* DADOS — acabamento de relíquia 3D */
+[data-generated-space-root] .dice-btn{
+  isolation:isolate!important;
+  overflow:visible!important;
+  border:1px solid rgba(255,235,184,.96)!important;
+  border-radius:17px!important;
+  box-shadow:
+    0 15px 25px rgba(0,0,0,.62),
+    0 4px 0 rgba(15,9,24,.92),
+    0 0 0 2px rgba(105,72,111,.72),
+    0 0 0 4px rgba(225,190,119,.28),
+    inset 0 2px 3px rgba(255,255,255,.58),
+    inset 2px 0 5px rgba(255,255,255,.16),
+    inset -3px -7px 10px rgba(0,0,0,.42)!important;
+  transform:translateY(-2px) rotate(-3deg)!important;
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+}
+[data-generated-space-root] .dice-btn:before{
+  content:""!important;
+  position:absolute!important;inset:5px!important;
+  border:1px solid rgba(255,239,196,.46)!important;
+  border-radius:11px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.17),transparent 38%,rgba(0,0,0,.12))!important;
+  box-shadow:inset 0 1px 3px rgba(255,255,255,.2),0 0 0 1px rgba(0,0,0,.12)!important;
+  pointer-events:none!important;z-index:0!important;
+}
+[data-generated-space-root] .dice-btn:after{
+  content:"✦"!important;position:absolute!important;
+  right:7px!important;top:3px!important;font-size:9px!important;
+  line-height:1!important;color:rgba(255,239,190,.7)!important;
+  text-shadow:0 0 7px rgba(255,226,154,.8)!important;
+  pointer-events:none!important;z-index:2!important;
+}
+[data-generated-space-root] .dice-btn .dice-pips{
+  width:67%!important;height:67%!important;gap:3px!important;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))!important;
+}
+[data-generated-space-root] .dice-btn .dice-pip{
+  width:100%!important;aspect-ratio:1!important;border-radius:50%!important;
+  background:radial-gradient(circle at 32% 26%,#fffef7 0%,#f2e7d2 26%,#c9b99e 62%,#75634f 100%)!important;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.95),inset 0 -2px 3px rgba(35,22,18,.48),0 1px 2px rgba(0,0,0,.65)!important;
+}
+[data-generated-space-root] .dice-btn.rolling{
+  animation:imperatriz-dice-roll-3d .16s ease-in-out infinite!important;
+  filter:brightness(1.13) saturate(1.16)!important;
+}
+[data-generated-space-root] .dice-btn.landing{
+  animation:imperatriz-dice-impact-3d .58s cubic-bezier(.16,.84,.24,1.2)!important;
+}
+[data-generated-space-root] .dice-btn.inviting{
+  animation:imperatriz-dice-aura-3d 2s ease-in-out infinite!important;
+}
+@keyframes imperatriz-dice-roll-3d{
+  0%{transform:translateY(-2px) rotate(-12deg) scale(.96)}
+  50%{transform:translateY(-7px) rotate(12deg) scale(1.07)}
+  100%{transform:translateY(-2px) rotate(-12deg) scale(.96)}
+}
+@keyframes imperatriz-dice-impact-3d{
+  0%{transform:translateY(-18px) rotate(24deg) scale(1.22);filter:brightness(1.8)}
+  55%{transform:translateY(3px) rotate(-8deg) scale(.9)}
+  75%{transform:translateY(-3px) rotate(4deg) scale(1.04)}
+  100%{transform:translateY(-2px) rotate(-3deg) scale(1)}
+}
+@keyframes imperatriz-dice-aura-3d{
+  0%,100%{box-shadow:0 15px 25px #000a,0 0 0 2px rgba(105,72,111,.72),0 0 0 4px rgba(225,190,119,.28),0 0 12px rgba(220,177,104,.14),inset 0 2px 3px #ffffff90,inset 0 -7px 10px #0006}
+  50%{box-shadow:0 15px 25px #000a,0 0 0 2px rgba(105,72,111,.85),0 0 0 5px rgba(225,190,119,.5),0 0 25px rgba(220,177,104,.42),inset 0 2px 3px #ffffff90,inset 0 -7px 10px #0006}
+}
+@media(max-width:600px){
+ [data-generated-space-root] .dice-btn{border-radius:14px!important}
+ [data-generated-space-root] .dice-btn:before{border-radius:9px!important}
+}
