@@ -4,3 +4,16 @@
 #imperatriz-social-hub .ish-rank>span:nth-child(2){min-width:0;display:block;}
 #imperatriz-social-hub .ish-rank small{line-height:1.35;white-space:normal;}
 #imperatriz-social-hub .ish-arrow{justify-self:end;margin:0;}
+
+/* PAINEL INICIAL — CORTE DA IMPERATRIZ, COM HIERARQUIA E TOQUE */
+#imperatriz-social-hub{box-sizing:border-box;overflow:hidden;border:1px solid rgba(224,190,119,.42);background:radial-gradient(ellipse at 95% 0%,rgba(151,91,129,.28),transparent 42%),linear-gradient(145deg,#2c2032 0%,#18111f 62%,#0e0a13 100%);}
+#imperatriz-social-hub .ish-head{gap:12px;}
+#imperatriz-social-hub .ish-rank{min-height:76px;box-sizing:border-box;display:grid;grid-template-columns:38px minmax(0,1fr) 18px;align-items:center;gap:11px;padding:13px 14px;border:1px solid rgba(234,202,139,.55)!important;border-radius:17px!important;background:linear-gradient(105deg,#684052 0%,#3b2a42 58%,#241a30 100%)!important;box-shadow:inset 0 1px #fff3,0 9px 22px #0007!important;}
+#imperatriz-social-hub .ish-rank .ish-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#e8cd9120;font-size:23px;}
+#imperatriz-social-hub .ish-rank>span:nth-child(2){min-width:0;}
+#imperatriz-social-hub .ish-rank b{font:800 13px Cinzel,Georgia,serif;letter-spacing:.025em;line-height:1.3;}
+#imperatriz-social-hub .ish-rank small{margin-top:4px;line-height:1.35;white-space:normal;}
+#imperatriz-social-hub .ish-arrow{justify-self:end;margin:0;font-size:25px;}
+#imperatriz-social-hub .ish-mission{min-height:56px;box-sizing:border-box;border-color:#e8cd9124!important;background:linear-gradient(100deg,#ffffff0c,#ffffff05)!important;}
+#imperatriz-social-hub .ish-mission:active,#imperatriz-social-hub .ish-rank:active{transform:scale(.985);filter:brightness(1.12);}
+@media(max-width:370px){#imperatriz-social-hub{padding:13px;border-radius:18px}#imperatriz-social-hub h2{font-size:22px}#imperatriz-social-hub .ish-rank{gap:8px;padding:11px 10px}}
