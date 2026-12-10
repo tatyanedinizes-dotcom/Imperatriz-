@@ -1,0 +1,111 @@
+/* IMPERATRIZ — CORAÇÃO DO TABULEIRO: redesign do centro, apenas visual */
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-spin{
+  stroke:#f0d99b!important;stroke-width:1.8!important;stroke-dasharray:2 8!important;
+  filter:drop-shadow(0 0 5px #d9b66d) drop-shadow(0 0 12px #9b78d0)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse>circle:first-child{
+  fill:url(#boardGlow)!important;stroke:url(#frameGold)!important;stroke-width:4!important;
+  filter:drop-shadow(0 0 9px #d7b46b) drop-shadow(0 0 22px #8f68bd)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse>circle:nth-child(2){
+  stroke:#e9d29b!important;stroke-width:1.5!important;opacity:.95!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse text{
+  fill:#f8e9bd!important;font-family:Georgia,serif!important;
+  filter:drop-shadow(0 0 4px #d9b66d)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse{
+  filter:drop-shadow(0 4px 8px #000b)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-halo{
+  stroke:#f8e6ad!important;stroke-width:2.6!important;
+  filter:drop-shadow(0 0 7px #f4d58c) drop-shadow(0 0 18px #9b78d0)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse path,
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse polygon{
+  filter:drop-shadow(0 1px 3px #000b)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:nth-child(3){
+  fill:#100b18!important;stroke:#e8cf9a!important;stroke-width:1.8!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:nth-child(3)+text{
+  fill:#f8e5ad!important;font-size:11px!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:nth-child(3)~text{
+  fill:#e8d6ad!important;opacity:.9!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:nth-child(3)~*{
+  filter:drop-shadow(0 0 3px #c5a36b)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:nth-child(3)~path{
+  stroke:#f2d89a!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:nth-child(3)~circle{
+  stroke:#e8cf9a!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:nth-child(3)~text{
+  font-family:Georgia,serif!important;font-weight:700!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:nth-child(3)~g{
+  filter:drop-shadow(0 0 6px #d9b66d)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:nth-child(3)~circle{
+  fill:#21142d!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:nth-child(3)~text{
+  paint-order:stroke!important;stroke:#25182d!important;stroke-width:1px!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:first-child{
+  filter:drop-shadow(0 0 12px #d9b66d) drop-shadow(0 0 26px #8d68b5)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:first-child+circle{
+  stroke:#f4dfae!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:first-child~text{
+  fill:#f6e5bb!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:first-child~circle{
+  stroke:#e8cf9a!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:first-child~path{
+  stroke:#f2d89a!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:first-child~g{
+  filter:drop-shadow(0 0 5px #caa86c)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:first-child~text{
+  font-family:Georgia,serif!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:first-child~circle{
+  fill:#21142d!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:first-child~text{
+  opacity:1!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:first-child~*{
+  transition:filter .25s ease!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse{
+  transform-box:fill-box!important;transform-origin:center!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:first-child{
+  stroke-linejoin:round!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:first-child+circle{
+  fill:none!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:first-child~text{
+  text-shadow:none!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:first-child~circle{
+  filter:drop-shadow(0 0 3px #d9b66d)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:first-child~path{
+  fill:#e8cf9a!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse circle:first-child~g path{
+  fill:#e8cf9a!important;
+}
+@media(max-width:600px){
+ [data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse>circle:first-child{stroke-width:3.4!important}
+}
