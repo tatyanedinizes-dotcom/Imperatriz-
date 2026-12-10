@@ -1,20 +1,20 @@
-// workspace/imperatriz-public-src/shim-sdk.ts
+// imperatriz-public-src/shim-sdk.ts
 var chain = new Proxy(function() {}, { get: () => chain, apply: () => chain });
 var z = new Proxy({}, { get: () => chain });
 function defineAction(def) {
   return def;
 }
 
-// workspace/imperatriz-public-src/shim-drizzle.ts
+// imperatriz-public-src/shim-drizzle.ts
 function eq(col, val) {
   return { col: col.__col, val };
 }
 
-// workspace/imperatriz-public-src/shim-schema.ts
+// imperatriz-public-src/shim-schema.ts
 var rooms = { __table: "rooms", id: { __col: "id" }, code: { __col: "code" } };
 var stats = { __table: "stats", pid: { __col: "pid" } };
 
-// workspace/ts-spaces/jogo-da-imperatriz-online/server/src/actions.ts
+// ts-spaces/jogo-da-imperatriz-online/server/src/actions.ts
 var TRACK = 52;
 var HOME_START = 51;
 var FINISH = 56;
@@ -55,7 +55,7 @@ var BET = 500;
 var WIN_GEMS = 10;
 var REROLL_COST = 3;
 var CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-var AVATARS = ["bruxa", "lua", "louco", "imperatriz", "estrela", "sol", "mundo", "sacerdotisa", "persefone", "afrodite", "isis", "pombagira", "sekhmet", "hecate", "lilith", "vassoura", "mago", "gato", "coruja", "serpente", "corvo", "cristal", "cranio", "chave", "caldeirao"];
+var AVATARS = ["bruxa", "lua", "louco", "imperatriz", "estrela", "sol", "mundo", "sacerdotisa", "persefone", "afrodite", "isis", "pombagira", "sekhmet", "hecate", "lilith", "vassoura", "mago", "gato", "coruja", "serpente", "corvo", "cristal", "cranio", "chave", "caldeirao", "imperador", "eremita", "hierofante", "cavaleiro", "farao", "alquimista"];
 var EMOTES = ["risada", "amor", "surpresa", "triste", "brava", "festa", "diabinha", "fogo", "coracao", "palmas", "oracao", "dado"];
 var MODES = {
   rapida2: { maxPlayers: 2, label: "2 Jogadores", vip: false },
@@ -67,6 +67,48 @@ var MODES = {
 var DIE_POWERS = { mago: "mago", sacerdotisa: "sacerdotisa", pombagira: "pombagira", morte: "morte", isis: "isis", sekhmet: "sekhmet" };
 function powerForDie(dieId) {
   return DIE_POWERS[dieId] ?? null;
+}
+var TOKEN_ARTIFACTS = {
+  vassoura: { kind: "saida", name: "Vassoura de Prata" },
+  chave: { kind: "saida", name: "Chave Antiga Portal" },
+  mago: { kind: "passo", name: "Cajado do Mago" },
+  coruja: { kind: "passo", name: "Olho da Coruja" },
+  lua: { kind: "passo", name: "Espelho Lunar" },
+  serpente: { kind: "retorno", name: "Pele da Serpente" },
+  corvo: { kind: "retorno", name: "Pena do Corvo" },
+  gato: { kind: "rosa", name: "Coleira da Lua" },
+  "rosa-negra": { kind: "rosa", name: "Espinho da Rosa" },
+  lilith: { kind: "escudo", name: "Selo de Lilith" },
+  caldeirao: { kind: "tesouro", name: "Caldeirão Selado" },
+  cranio: { kind: "tesouro", name: "Chave da Morte" },
+  lucifer: { kind: "passo", name: "Luz de Lúcifer" },
+  belial: { kind: "tesouro", name: "Cetro de Belial" },
+  baphomet: { kind: "escudo", name: "Chama de Baphomet" },
+  asmodeus: { kind: "rosa", name: "Cálice de Asmodeus" },
+  leviata: { kind: "retorno", name: "Escama de Leviatã" },
+  belzebu: { kind: "tesouro", name: "Selo de Belzebu" },
+  astaroth: { kind: "passo", name: "Coroa de Astaroth" },
+  mamom: { kind: "tesouro", name: "Moeda de Mamom" },
+  samael: { kind: "saida", name: "Espada de Samael" },
+  azazel: { kind: "retorno", name: "Corrente de Azazel" }
+};
+function tokenArtifact(glyph) {
+  return TOKEN_ARTIFACTS[glyph] ?? null;
+}
+function applyArtifactGuards(state) {
+  const names = [];
+  for (const p of state.players) {
+    const art = tokenArtifact(p.glyph);
+    if (!art)
+      continue;
+    if (art.kind === "escudo")
+      p.prot = [true, true, true, true];
+    if (art.kind === "rosa")
+      p.pomba = [true, true, true, true];
+    names.push(`${art.name} (${p.name})`);
+  }
+  if (names.length > 0)
+    pushEvent(state, `Artefatos em jogo: ${names.join(" · ")}`);
 }
 var playerSchema = z.object({
   pid: z.string(),
@@ -143,9 +185,10 @@ function pushEvent(state, text) {
 }
 function computeMovable(p, dice) {
   const out = [];
+  const quickExit = tokenArtifact(p.glyph)?.kind === "saida";
   p.tokens.forEach((prog, ti) => {
     if (prog === -1) {
-      if (dice === 6)
+      if (dice === 6 || quickExit && dice === 5)
         out.push(ti);
     } else if (p.rev[ti]) {
       if (prog - dice >= 0)
@@ -217,11 +260,21 @@ function resolveLanding(state, p, ti, captured) {
       pushEvent(state, `Ceifa da Morte: ${p.name} capturou até a torre de ${op.name}!`);
     }
     const wasTower = hereIdx.length >= 2;
+    const returnsHome = tokenArtifact(op.glyph)?.kind === "retorno";
     for (const oi of hereIdx) {
-      op.tokens[oi] = -1;
+      op.tokens[oi] = returnsHome ? 0 : -1;
       op.rev[oi] = false;
       op.prot[oi] = false;
       op.pomba[oi] = false;
+    }
+    if (returnsHome) {
+      const art = tokenArtifact(op.glyph);
+      pushEvent(state, `${art.name}: a peça de ${op.name} voltou pra saída em vez da base!`);
+    }
+    if (tokenArtifact(p.glyph)?.kind === "tesouro") {
+      p.coins += 25;
+      const art = tokenArtifact(p.glyph);
+      pushEvent(state, `${art.name}: ${p.name} ganhou +25 moedas pela captura!`);
     }
     captured.push(op.pid);
     extra = true;
@@ -332,6 +385,23 @@ function applyMove(state, ti) {
       } else if (kind === "exu") {
         state.choice = { pid: p.pid, token: ti, extra };
         pushEvent(state, `Lua de Exu: ${p.name} escolhe — avançar uma casa ou ficar onde está.`);
+      }
+    }
+  }
+  if (tokenArtifact(p.glyph)?.kind === "passo" && special === "" && !reversedMove) {
+    const progP = p.tokens[ti] ?? -1;
+    if (progP >= 0 && progP < HOME_START) {
+      const abP = absPos(p, progP);
+      if (!isSafe(state, abP) && !fogCells(state).has(abP)) {
+        const r = tryAdvanceOne(state, p, ti, path, captured);
+        if (r.moved) {
+          const art = tokenArtifact(p.glyph);
+          pushEvent(state, `${art.name}: a peça de ${p.name} avançou mais uma casa!`);
+          if (r.extra)
+            extra = true;
+        } else if (r.blocked) {
+          pushEvent(state, `A torre segurou o artefato de ${p.name}: a peça ficou onde está.`);
+        }
       }
     }
   }
@@ -618,6 +688,7 @@ var Actions = {
       state.lastMove = null;
       pushEvent(state, `A partida começou! Pote de ${state.pot} moedas. ${state.players[0]?.name ?? ""} joga primeiro.`);
       startTurn(state, 0);
+      applyArtifactGuards(state);
       const version = await saveRoom(ctx, row, state);
       ctx.invalidateQueries();
       return { code: row.code, version, state };
@@ -766,6 +837,7 @@ var Actions = {
       state.statsRecorded = false;
       pushEvent(state, `Revanche! Pote de ${state.pot} moedas. Boa sorte a quem joga!`);
       startTurn(state, 0);
+      applyArtifactGuards(state);
       const version = await saveRoom(ctx, row, state);
       ctx.invalidateQueries();
       return { code: row.code, version, state };
@@ -1111,7 +1183,7 @@ var Actions = {
   })
 };
 
-// workspace/imperatriz-public-src/worker.ts
+// imperatriz-public-src/worker.ts
 function makeDb(env) {
   const kv = env.GAME_KV;
   async function allStats() {
