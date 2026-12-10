@@ -1,0 +1,22 @@
+/* IMPERATRIZ — acabamento Reino de Ouro; camada aditiva, sem alterar regras ou dados. */
+:root{--royal-night:#09070d;--royal-panel:#17111d;--royal-panel-2:#211729;--royal-gold:#e5c27b;--royal-gold-light:#f5e4b7;--royal-wine:#702642;--royal-purple:#38233f;--royal-ivory:#f6f0e7;--royal-muted:#b8aebd;--royal-border:rgba(229,194,123,.27)}
+html,body{background-color:var(--royal-night)!important;color:var(--royal-ivory)!important}
+body{background:radial-gradient(ellipse at 50% -14%,rgba(112,38,66,.25),transparent 42%),radial-gradient(ellipse at 100% 80%,rgba(75,46,91,.13),transparent 35%),linear-gradient(155deg,#09070d,#100b15 58%,#09070d)!important;background-attachment:fixed!important}
+[data-generated-space-root]{color:var(--royal-ivory)!important}
+[data-generated-space-root] h1,[data-generated-space-root] h2,[data-generated-space-root] h3,[data-generated-space-root] .font-display{font-family:Cinzel,Georgia,serif!important;letter-spacing:.035em!important}
+[data-generated-space-root] h1{color:var(--royal-gold-light)!important}
+[data-generated-space-root] main{background:transparent!important}
+[data-generated-space-root] .stone-panel,[data-generated-space-root] .velvet-deep,[data-generated-space-root] .familiar-frame,[data-generated-space-root] [class*='rounded-3xl']{border-color:var(--royal-border)!important;box-shadow:0 15px 38px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.045)!important}
+[data-generated-space-root] .stone-panel{background:linear-gradient(145deg,#29202d,#19131f 60%,#100d16)!important}
+[data-generated-space-root] .velvet-deep{background:radial-gradient(ellipse at 50% 0%,#51263f,#281b30 55%,#13101a)!important}
+[data-generated-space-root] button:focus-visible,[data-generated-space-root] [role='button']:focus-visible{outline:2px solid var(--royal-gold-light)!important;outline-offset:3px!important}
+[data-generated-space-root] input,[data-generated-space-root] textarea,[data-generated-space-root] select{background:#0d0a12!important;color:var(--royal-ivory)!important;border:1px solid rgba(229,194,123,.36)!important;border-radius:11px!important}
+[data-generated-space-root] .nav-stone{background:linear-gradient(180deg,rgba(24,17,29,.96),rgba(8,7,12,.99))!important;border-top:1px solid var(--royal-border)!important;box-shadow:0 -12px 34px rgba(0,0,0,.45)!important;backdrop-filter:blur(16px)!important}
+[data-generated-space-root] .nav-stone button[aria-current='page']{color:var(--royal-gold-light)!important}
+[data-generated-space-root] .nav-active-pill{background:linear-gradient(145deg,#65405a,#302039)!important;border-color:rgba(229,194,123,.58)!important}
+[data-generated-space-root] .event-toast{border:1px solid rgba(229,194,123,.68)!important;background:linear-gradient(120deg,#54243d,#282039)!important;box-shadow:0 10px 28px rgba(0,0,0,.5)!important}
+[data-generated-space-root] svg[aria-label='Tabuleiro de ludo']{display:block!important;max-width:100%!important;margin-inline:auto!important;filter:drop-shadow(0 16px 27px rgba(0,0,0,.42))!important}
+[data-generated-space-root] svg[aria-label='Tabuleiro de ludo'] .token-movable{filter:drop-shadow(0 0 8px rgba(245,211,137,.9))!important}
+[data-generated-space-root] .dice-btn{border:1px solid #f1d89c!important;box-shadow:inset 2px 2px 4px #fff6,inset -5px -6px 9px #000b,0 4px 0 #30213b,0 12px 22px #000c!important}
+[data-generated-space-root] .dice-btn .dice-pip{background:radial-gradient(circle at 30% 25%,#fff8df,#e5c27b 48%,#80552f 100%)!important}
+@media(prefers-reduced-motion:reduce){[data-generated-space-root] button{transition:none!important}}
