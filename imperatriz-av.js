@@ -22,6 +22,7 @@
   open:()=>{tone(330,.12,'triangle',.045);tone(495,.18,'sine',.04,.1,660)}
  };
  function classify(el){
+  if(el.matches?.('.board-token'))return 'move';
   const s=((el.innerText||el.getAttribute('aria-label')||el.title||'')+' '+(el.className?.baseVal||el.className||'')).toLowerCase();
   if(/fundir|fusão|fusao|torre|combinar/.test(s))return 'fusion';
   if(/captur|elimin|comer peça|comer peca/.test(s))return 'capture';
