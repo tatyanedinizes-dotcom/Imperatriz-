@@ -499,7 +499,7 @@ function rollDiceInternal(state) {
     }
   }
 }
-var AUTO_PASS_MS = 4000;
+var AUTO_PASS_MS = 3000;
 function applyAutoPass(state) {
   if (state.phase !== "playing" || state.awaiting !== "move")
     return;
