@@ -1,0 +1,140 @@
+/* IMPERATRIZ LUXO — identidade visual premium, sem alterar regras do jogo */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{
+  color-scheme:dark;
+  --lux-bg:#09070d;
+  --lux-panel:#17111d;
+  --lux-panel-hi:#241827;
+  --lux-gold:#e5c27b;
+  --lux-gold-soft:#b99559;
+  --lux-wine:#702642;
+  --lux-purple:#38233f;
+  --lux-text:#f6f0e7;
+  --lux-muted:#b8aebd;
+  --lux-line:rgba(229,194,123,.25);
+  --lux-shadow:0 16px 42px rgba(0,0,0,.42);
+}
+html,body{
+  background:var(--lux-bg)!important;
+  color:var(--lux-text)!important;
+  font-family:Manrope,system-ui,sans-serif!important;
+}
+body{
+  background:
+    radial-gradient(ellipse at 50% -12%,rgba(111,42,76,.27),transparent 42%),
+    radial-gradient(ellipse at 100% 60%,rgba(83,48,99,.13),transparent 35%),
+    linear-gradient(155deg,#09070d,#100b15 54%,#09070d)!important;
+  background-attachment:fixed!important;
+}
+[data-generated-space-root],.hatch-space-root{
+  color:var(--lux-text)!important;
+  background:transparent!important;
+}
+[data-generated-space-root] main{
+  color:var(--lux-text)!important;
+}
+[data-generated-space-root] h1,
+[data-generated-space-root] h2,
+[data-generated-space-root] h3,
+[data-generated-space-root] [class*="font-display"]{
+  font-family:Cinzel,Georgia,serif!important;
+  letter-spacing:.035em;
+}
+[data-generated-space-root] h1{color:#f0d99f!important}
+[data-generated-space-root] section{scroll-margin-top:20px}
+[data-generated-space-root] section>h2{
+  color:#efd59b!important;
+  text-shadow:0 2px 14px rgba(229,194,123,.12);
+}
+[data-generated-space-root] .stone-panel,
+[data-generated-space-root] .velvet-deep,
+[data-generated-space-root] .familiar-frame,
+[data-generated-space-root] [class*="rounded-3xl"],
+[data-generated-space-root] [class*="rounded-[2rem]"]{
+  border-color:var(--lux-line)!important;
+  box-shadow:var(--lux-shadow),inset 0 1px rgba(255,255,255,.045)!important;
+}
+[data-generated-space-root] .stone-panel{
+  background:linear-gradient(145deg,#29202d 0%,#19131f 58%,#100d16 100%)!important;
+}
+[data-generated-space-root] .velvet-deep{
+  background:radial-gradient(ellipse at 50% 0%,#51263f 0%,#281b30 52%,#13101a 100%)!important;
+}
+[data-generated-space-root] button:not(:disabled),
+[data-generated-space-root] [role="button"]:not([aria-disabled="true"]){
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease,border-color .16s ease!important;
+}
+[data-generated-space-root] button:focus-visible,
+[data-generated-space-root] [role="button"]:focus-visible{
+  outline:2px solid var(--lux-gold)!important;
+  outline-offset:3px!important;
+}
+[data-generated-space-root] button:active{
+  filter:brightness(1.12)!important;
+}
+[data-generated-space-root] input,
+[data-generated-space-root] textarea,
+[data-generated-space-root] select{
+  color:var(--lux-text)!important;
+  background:#0d0a12!important;
+  border:1px solid rgba(229,194,123,.35)!important;
+  border-radius:11px!important;
+}
+[data-generated-space-root] input:focus,
+[data-generated-space-root] textarea:focus,
+[data-generated-space-root] select:focus{
+  outline:2px solid rgba(229,194,123,.65)!important;
+  outline-offset:2px!important;
+}
+/* Home: hierarquia mais limpa, com foco na entrada da partida */
+[data-generated-space-root] main>div.mt-4.text-center p:first-child{
+  color:#f1d99f!important;
+  text-shadow:0 0 26px rgba(229,194,123,.19)!important;
+}
+[data-generated-space-root] main button[aria-label="Jogar partida de 4 jogadores"]{
+  border:1px solid #e5c27b!important;
+  background:linear-gradient(110deg,#702642 0%,#48243f 58%,#24172d 100%)!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.18)!important;
+}
+[data-generated-space-root] main section.mt-4.flex.flex-col.gap-4>button,
+[data-generated-space-root] main section.mt-4.flex.flex-col.gap-4>div.grid.grid-cols-3 button,
+[data-generated-space-root] main>div.mt-4.grid.grid-cols-3 button{
+  background:linear-gradient(145deg,#2c2031,#17111d 78%)!important;
+  border:1px solid var(--lux-line)!important;
+  box-shadow:0 9px 24px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.045)!important;
+}
+/* Interface de jogo: contraste e leitura sem mexer na geometria ou nas regras */
+[data-generated-space-root] .nav-stone{
+  background:linear-gradient(180deg,rgba(24,17,29,.96),rgba(8,7,12,.99))!important;
+  border-top:1px solid rgba(229,194,123,.3)!important;
+  box-shadow:0 -12px 34px rgba(0,0,0,.45)!important;
+  backdrop-filter:blur(16px)!important;
+}
+[data-generated-space-root] .nav-stone button[aria-current="page"]{
+  color:#f0d18b!important;
+}
+[data-generated-space-root] .nav-active-pill{
+  background:linear-gradient(145deg,#65405a,#302039)!important;
+  border-color:rgba(229,194,123,.58)!important;
+}
+[data-generated-space-root] .event-toast{
+  border:1px solid rgba(229,194,123,.68)!important;
+  background:linear-gradient(120deg,#54243d,#282039)!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.5)!important;
+}
+[data-generated-space-root] .metal-medallion{
+  background:linear-gradient(145deg,#403144,#191421)!important;
+  border:1px solid rgba(229,194,123,.48)!important;
+}
+/* Respeita a arte e as cores próprias dos quatro exércitos. */
+svg[aria-label="Tabuleiro de ludo"]{
+  filter:drop-shadow(0 14px 26px rgba(0,0,0,.38));
+}
+.board-token.token-movable{
+  filter:drop-shadow(0 0 7px rgba(245,211,137,.76));
+}
+@media(prefers-reduced-motion:reduce){
+  [data-generated-space-root] button,
+  [data-generated-space-root] [role="button"]{transition:none!important}
+}
