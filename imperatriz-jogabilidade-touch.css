@@ -1,0 +1,64 @@
+/* FIX DE JOGABILIDADE — dados, avatares e fichas tocáveis (mobile + desktop) */
+[data-generated-space-root] button[aria-label="Jogar o dado"]{
+  position:relative!important;z-index:18!important;
+  display:grid!important;place-items:center!important;
+  flex:0 0 62px!important;width:62px!important;height:62px!important;
+  min-width:62px!important;min-height:62px!important;
+  margin:3px!important;padding:4px!important;
+  border-radius:18px!important;
+  touch-action:manipulation!important;
+  pointer-events:auto!important;
+  isolation:isolate!important;
+}
+[data-generated-space-root] button[aria-label="Jogar o dado"] .dice-btn{
+  position:relative!important;z-index:1!important;
+  width:54px!important;height:54px!important;
+  flex:none!important;margin:0!important;
+  pointer-events:none!important;
+}
+[data-generated-space-root] button[aria-label^="Mandar carinha"],
+[data-generated-space-root] button[aria-label^="Ver cartão"]{
+  position:relative!important;z-index:6!important;
+  flex:0 0 44px!important;
+  width:44px!important;height:44px!important;
+  touch-action:manipulation!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"]{
+  position:relative!important;z-index:1!important;
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;
+  pointer-events:auto!important;touch-action:pan-y!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .board-token{
+  pointer-events:all!important;cursor:pointer!important;
+  touch-action:manipulation!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .board-token.token-movable{
+  pointer-events:all!important;cursor:pointer!important;
+  filter:drop-shadow(0 0 8px #ffe6a3) drop-shadow(0 0 16px #a783dc)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .board-token.token-movable *{
+  pointer-events:all!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .path-glow,
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .dest-ring,
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-halo,
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse,
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .fog-drift,
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .special-beam,
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .burst-ring,
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .burst-particle{
+  pointer-events:none!important;
+}
+@media(max-width:600px){
+  [data-generated-space-root] button[aria-label="Jogar o dado"]{
+    flex-basis:58px!important;width:58px!important;height:58px!important;
+    min-width:58px!important;min-height:58px!important;
+  }
+  [data-generated-space-root] button[aria-label="Jogar o dado"] .dice-btn{
+    width:50px!important;height:50px!important;
+  }
+  [data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .board-token.token-movable{
+    filter:drop-shadow(0 0 9px #ffe6a3) drop-shadow(0 0 17px #a783dc)!important;
+  }
+}
