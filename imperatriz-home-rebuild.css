@@ -84,3 +84,21 @@ body{background:radial-gradient(ellipse at 50% -8%,#71304e 0,transparent 36%),ra
 [data-generated-space-root] #imperatriz-social-hub .ish-rank{min-height:72px!important;padding:14px 16px!important;border:1px solid #efd49b!important;border-radius:17px!important;background:linear-gradient(105deg,#754052,#34243e 72%,#21172b)!important;box-shadow:0 10px 24px #0008,inset 0 1px #fff3!important}
 [data-generated-space-root] #imperatriz-social-hub .ish-rank b{font:800 14px Cinzel,Georgia,serif!important;letter-spacing:.03em}
 @media(max-width:390px){[data-generated-space-root] .imperatriz-die-market-card{min-height:228px!important;padding:9px!important}[data-generated-space-root] .imperatriz-die-market-card>span:first-child{height:122px!important}[data-generated-space-root] .dice-btn{width:68px!important;height:68px!important;min-width:68px!important}}
+
+
+/* IMPERATRIZ — DADOS MÍSTICOS 3D / VITRINE */
+.dice-btn.imperial-die{position:relative!important;isolation:isolate!important;overflow:hidden!important;display:grid!important;place-items:center!important;border-radius:23%!important;border:1px solid color-mix(in srgb,var(--die-ink) 70%,#fff)!important;background:linear-gradient(145deg,#fff8 0%,transparent 24%),linear-gradient(145deg,#4b315e 0%,#1a1027 48%,#09060f 100%)!important;box-shadow:inset 2px 3px 5px #fff5,inset -5px -7px 12px #000b,0 8px 18px #0009,0 0 0 2px #c9962e66,0 0 20px color-mix(in srgb,var(--die-glow) 35%,transparent)!important;transform:translateZ(0)}
+.dice-btn.imperial-die:before{content:"";position:absolute;inset:5%;border-radius:20%;border:1px solid #fff5;box-shadow:inset 0 0 12px #fff2;pointer-events:none;z-index:1}
+.dice-btn.imperial-die:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#fff4,transparent 35%,transparent 68%,#0007);pointer-events:none;z-index:3}
+.dice-btn.imperial-die .die-orbit{position:absolute;inset:12%;border:1px solid color-mix(in srgb,var(--die-ink) 55%,transparent);border-radius:19%;transform:rotate(12deg);box-shadow:0 0 12px color-mix(in srgb,var(--die-glow) 25%,transparent)}
+.dice-btn.imperial-die .die-sigil{position:absolute;top:7%;right:10%;z-index:2;color:var(--die-ink);font-family:serif;font-size:clamp(9px,20%,18px);line-height:1;text-shadow:0 0 7px currentColor;opacity:.95}
+.dice-btn.imperial-die .dice-pips{position:relative;z-index:2;width:70%;height:70%;display:grid!important;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:4%;padding:8%;border-radius:17%;background:linear-gradient(145deg,#fff2,#0002);box-shadow:inset 0 1px 5px #fff2,inset 0 -3px 7px #0005}
+.dice-btn.imperial-die .dice-pip{width:100%;height:100%;max-width:100%;max-height:100%;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,var(--die-ink) 48%,color-mix(in srgb,var(--die-ink) 60%,#111) 100%)!important;box-shadow:0 1px 3px #0009,0 0 5px color-mix(in srgb,var(--die-ink) 60%,transparent)!important}
+.dice-btn.imperial-die.rolling{animation:imperial-die-roll .48s ease-in-out infinite alternate!important}
+.dice-btn.imperial-die.landing{animation:imperial-die-land .38s cubic-bezier(.2,.8,.2,1)!important}
+.dice-btn.imperial-die.inviting{animation:imperial-die-breathe 2.4s ease-in-out infinite}
+@keyframes imperial-die-roll{from{transform:rotate(-8deg) scale(.96)}to{transform:rotate(8deg) scale(1.04)}}
+@keyframes imperial-die-land{0%{transform:scale(1.16) rotate(12deg)}65%{transform:scale(.94) rotate(-4deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes imperial-die-breathe{0%,100%{box-shadow:inset 2px 3px 5px #fff5,inset -5px -7px 12px #000b,0 8px 18px #0009,0 0 0 2px #c9962e66,0 0 12px color-mix(in srgb,var(--die-glow) 25%,transparent)}50%{box-shadow:inset 2px 3px 5px #fff5,inset -5px -7px 12px #000b,0 8px 18px #0009,0 0 0 2px #c9962e99,0 0 25px color-mix(in srgb,var(--die-glow) 55%,transparent)}}
+.imperatriz-die-market-card .dice-btn{flex:none}
+@media(prefers-reduced-motion:reduce){.dice-btn.imperial-die{animation:none!important}}
