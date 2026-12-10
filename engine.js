@@ -142,6 +142,7 @@ var stateSchema = z.object({
   movable: z.array(z.number()),
   winnerPid: z.string().nullable(),
   turnDeadline: z.number(),
+  stuckSince: z.number().default(0),
   seq: z.number(),
   events: z.array(z.object({ seq: z.number(), text: z.string() })),
   emotes: z.array(z.object({ pid: z.string(), emoji: z.string(), at: z.number(), seq: z.number() })),
@@ -205,10 +206,11 @@ function startTurn(state, idx) {
   state.dice = 0;
   state.movable = [];
   state.turnDeadline = 0;
+  state.stuckSince = 0;
   const np = state.players[idx];
   if (np && np.pomba.some(Boolean)) {
     np.pomba = np.pomba.map(() => false);
-    pushEvent(state, `A Guarda da Rosa sobre a peça de ${np.name} se desfez: a rodada passou.`);
+    pushEvent(state, `A Guarda da Rosa de ${np.name} acabou.`);
   }
 }
 function nextTurn(state) {
@@ -247,17 +249,17 @@ function resolveLanding(state, p, ti, captured) {
     const hereIdx = allHere.filter((oi) => !op.prot[oi] && !op.pomba[oi]);
     if (hereIdx.length === 0) {
       if (allHere.some((oi) => op.pomba[oi]))
-        pushEvent(state, `A Guarda da Rosa de Pombagira protegeu a peça de ${op.name}!`);
+        pushEvent(state, `A Rosa protegeu a peça de ${op.name}!`);
       else
-        pushEvent(state, `A Coroa da Imperatriz protegeu a peça de ${op.name}!`);
+        pushEvent(state, `A Coroa protegeu a peça de ${op.name}!`);
       continue;
     }
     if (hereIdx.length >= 2 && myHere < 2 && !p.morteArmed) {
-      pushEvent(state, `A torre de ${op.name} segurou a casa: peça sozinha não come torre!`);
+      pushEvent(state, `A torre de ${op.name} segurou: torre só cai pra torre!`);
       continue;
     }
     if (hereIdx.length >= 2 && myHere < 2 && p.morteArmed) {
-      pushEvent(state, `Ceifa da Morte: ${p.name} capturou até a torre de ${op.name}!`);
+      pushEvent(state, `Ceifa da Morte: ${p.name} capturou a torre de ${op.name}!`);
     }
     const wasTower = hereIdx.length >= 2;
     const returnsHome = tokenArtifact(op.glyph)?.kind === "retorno";
@@ -269,7 +271,7 @@ function resolveLanding(state, p, ti, captured) {
     }
     if (returnsHome) {
       const art = tokenArtifact(op.glyph);
-      pushEvent(state, `${art.name}: a peça de ${op.name} voltou pra saída em vez da base!`);
+      pushEvent(state, `${art.name}: a peça de ${op.name} voltou pra saída!`);
     }
     if (tokenArtifact(p.glyph)?.kind === "tesouro") {
       p.coins += 25;
@@ -323,7 +325,7 @@ function applyMove(state, ti) {
       path.push(from - s);
     p.tokens[ti] = from - dice;
     p.rev[ti] = false;
-    pushEvent(state, `O Espelho de Lilith fez a peça de ${p.name} andar pra trás!`);
+    pushEvent(state, `Espelho de Lilith: a peça de ${p.name} andou pra trás!`);
   } else {
     for (let s = 1;s <= dice; s++)
       path.push(from + s);
@@ -339,11 +341,11 @@ function applyMove(state, ti) {
     const r = tryAdvanceOne(state, p, ti, path, captured);
     if (r.moved) {
       fogUsed = true;
-      pushEvent(state, `A Névoa empurrou a peça de ${p.name} uma casa pra frente!`);
+      pushEvent(state, `Névoa: a peça de ${p.name} andou +1 casa!`);
       if (r.extra)
         extra = true;
     } else if (r.blocked) {
-      pushEvent(state, `A torre segurou a Névoa: a peça de ${p.name} ficou na névoa.`);
+      pushEvent(state, `Névoa: a torre segurou a peça de ${p.name}.`);
     }
   }
   let special = "";
@@ -354,24 +356,24 @@ function applyMove(state, ti) {
       special = kind;
       if (kind === "sol") {
         extra = true;
-        pushEvent(state, `Sol Negro! ${p.name} ganhou uma jogada extra!`);
+        pushEvent(state, `Sol Negro: ${p.name} joga de novo!`);
       } else if (kind === "roda") {
         extra = true;
-        pushEvent(state, `A Roda do Destino girou pra ${p.name}: lance o dado de novo!`);
+        pushEvent(state, `Roda do Destino: ${p.name} joga de novo!`);
       } else if (kind === "espelho") {
         p.rev[ti] = true;
-        pushEvent(state, `Espelho de Lilith: a próxima andada dessa peça de ${p.name} é pra trás!`);
+        pushEvent(state, `Espelho de Lilith: a próxima andada dessa peça é pra trás!`);
       } else if (kind === "coroa") {
         p.prot[ti] = true;
-        pushEvent(state, `Coroa da Imperatriz: a peça de ${p.name} está protegida até o seu próximo movimento!`);
+        pushEvent(state, `Coroa da Imperatriz: peça de ${p.name} protegida!`);
       } else if (kind === "estrela") {
         const r = tryAdvanceOne(state, p, ti, path, captured);
         if (r.moved) {
-          pushEvent(state, `Estrela Guia: a peça de ${p.name} avançou mais uma casa!`);
+          pushEvent(state, `Estrela Guia: a peça de ${p.name} andou +1 casa!`);
           if (r.extra)
             extra = true;
         } else if (r.blocked) {
-          pushEvent(state, `A torre segurou a Estrela Guia: a peça de ${p.name} ficou onde está.`);
+          pushEvent(state, `Estrela Guia: a torre segurou a peça de ${p.name}.`);
         }
       } else if (kind === "portal") {
         const destProg = (portalDest(absPos(p, progF)) - p.start + TRACK) % TRACK;
@@ -384,7 +386,7 @@ function applyMove(state, ti) {
         }
       } else if (kind === "exu") {
         state.choice = { pid: p.pid, token: ti, extra };
-        pushEvent(state, `Lua de Exu: ${p.name} escolhe — avançar uma casa ou ficar onde está.`);
+        pushEvent(state, `Lua de Exu: ${p.name} escolhe: andar +1 ou ficar.`);
       }
     }
   }
@@ -396,11 +398,11 @@ function applyMove(state, ti) {
         const r = tryAdvanceOne(state, p, ti, path, captured);
         if (r.moved) {
           const art = tokenArtifact(p.glyph);
-          pushEvent(state, `${art.name}: a peça de ${p.name} avançou mais uma casa!`);
+          pushEvent(state, `${art.name}: a peça de ${p.name} andou +1 casa!`);
           if (r.extra)
             extra = true;
         } else if (r.blocked) {
-          pushEvent(state, `A torre segurou o artefato de ${p.name}: a peça ficou onde está.`);
+          pushEvent(state, `A torre segurou o artefato de ${p.name}.`);
         }
       }
     }
@@ -446,10 +448,11 @@ function rollDiceInternal(state) {
   const p = state.players[state.turn];
   if (!p)
     return;
+  state.stuckSince = 0;
   if (p.peek !== null && p.peek >= 1 && p.peek <= 6) {
     state.dice = p.peek;
     p.peek = null;
-    pushEvent(state, `A visão da Sacerdotisa se cumpriu: ${p.name} tirou exatamente o que viu.`);
+    pushEvent(state, `Sacerdotisa: ${p.name} tirou o número que viu!`);
   } else {
     state.dice = 1 + Math.floor(Math.random() * 6);
   }
@@ -460,11 +463,29 @@ function rollDiceInternal(state) {
     if (state.dice === 6) {
       state.awaiting = "roll";
       state.dice = 0;
-      pushEvent(state, `${p.name} tirou 6, mas não pode andar. Joga de novo!`);
+      pushEvent(state, `${p.name} tirou 6 e não pode andar: joga de novo!`);
     } else {
+      state.stuckSince = Date.now();
       pushEvent(state, `${p.name} tirou ${state.dice} e não pode andar.`);
     }
   }
+}
+var AUTO_PASS_MS = 4000;
+function applyAutoPass(state) {
+  if (state.phase !== "playing" || state.awaiting !== "move")
+    return;
+  if (state.movable.length > 0 || state.stuckSince <= 0)
+    return;
+  if (Date.now() - state.stuckSince < AUTO_PASS_MS)
+    return;
+  const p = state.players[state.turn];
+  state.stuckSince = 0;
+  if (!p)
+    return;
+  if (p.morteArmed)
+    p.morteArmed = false;
+  pushEvent(state, `A vez de ${p.name} passou: não podia andar.`);
+  nextTurn(state);
 }
 async function loadRoom(ctx, code) {
   const db = ctx.db();
@@ -480,6 +501,8 @@ async function loadRoom(ctx, code) {
   if (state.choice && typeof state.choice.extra !== "boolean")
     state.choice.extra = false;
   state.turnDeadline = 0;
+  if (typeof state.stuckSince !== "number")
+    state.stuckSince = 0;
   for (const p of state.players) {
     if (!Array.isArray(p.tokens) || p.tokens.length !== 4)
       p.tokens = [-1, -1, -1, -1];
@@ -603,6 +626,7 @@ var Actions = {
         movable: [],
         winnerPid: null,
         turnDeadline: 0,
+        stuckSince: 0,
         seq: 1,
         events: [{ seq: 1, text: `${name} criou a sala. Convide quem vai jogar com o código!` }],
         emotes: [],
@@ -638,12 +662,13 @@ var Actions = {
     }
   }),
   getRoom: defineAction({
-    description: "Lê o estado atual de uma sala (polling do jogo). Sem timer de vez: a vez nunca passa sozinha.",
+    description: "Lê o estado atual de uma sala (polling do jogo). Sem timer de vez; só passa sozinha a vez de quem rolou e não pode andar, depois de uma folga curta.",
     request: z.object({ code: z.string().min(3).max(8) }),
     response: roomResponse,
     async handler(ctx, args) {
       const { row, state } = await loadRoom(ctx, args.code);
       const before = state.seq;
+      applyAutoPass(state);
       const wasRecorded = state.statsRecorded;
       await maybeRecordStats(ctx, state);
       let version = row.version;
@@ -878,7 +903,7 @@ var Actions = {
       if (current.crystals < REROLL_COST)
         throw new Error(`Você precisa de ${REROLL_COST} gemas pra rolar de novo. Vença partidas pra ganhar gemas!`);
       current.crystals -= REROLL_COST;
-      pushEvent(state, `${current.name} gastou ${REROLL_COST} gemas e rolou o dado de novo!`);
+      pushEvent(state, `${current.name} rolou de novo por ${REROLL_COST} gemas!`);
       rollDiceInternal(state);
       state.seq += 1;
       const version = await saveRoom(ctx, row, state);
@@ -933,14 +958,14 @@ var Actions = {
       if (args.advance) {
         const r = tryAdvanceOne(state, current, ti, path, captured);
         if (r.moved) {
-          pushEvent(state, `Lua de Exu: ${current.name} avançou uma casa!`);
+          pushEvent(state, `Lua de Exu: ${current.name} andou +1 casa!`);
           if (r.extra)
             extra = true;
         } else {
-          pushEvent(state, `Lua de Exu: a casa seguinte estava guardada — a peça de ${current.name} ficou onde está.`);
+          pushEvent(state, `Lua de Exu: a torre segurou — ${current.name} ficou.`);
         }
       } else {
-        pushEvent(state, `Lua de Exu: ${current.name} escolheu ficar onde está.`);
+        pushEvent(state, `Lua de Exu: ${current.name} ficou onde está.`);
       }
       state.seq += 1;
       state.lastMove = {
@@ -1033,7 +1058,7 @@ var Actions = {
         current.peek = 1 + Math.floor(Math.random() * 6);
         current.powerUsed = true;
         state.turnDeadline = 0;
-        pushEvent(state, `${current.name} ergueu o Véu da Sacerdotisa: já sabe o que o próximo lançamento traz.`);
+        pushEvent(state, `Sacerdotisa: ${current.name} já sabe o próximo número.`);
       } else if (power === "mago") {
         if (state.awaiting !== "move")
           throw new Error("A Escolha do Mago é usada depois de rolar, antes de andar.");
@@ -1061,7 +1086,7 @@ var Actions = {
           throw new Error("A Guarda da Rosa protege uma peça sua que já está no caminho.");
         current.pomba[ti] = true;
         current.powerUsed = true;
-        pushEvent(state, `Guarda da Rosa: a peça de ${current.name} está protegida por uma rodada!`);
+        pushEvent(state, `Guarda da Rosa: peça de ${current.name} protegida por uma rodada!`);
       } else if (power === "morte") {
         if (state.awaiting !== "move" && state.awaiting !== "roll")
           throw new Error("A Ceifa é armada na sua vez, antes de andar.");
@@ -1069,7 +1094,7 @@ var Actions = {
           throw new Error("A Ceifa já está armada para este movimento.");
         current.morteArmed = true;
         current.powerUsed = true;
-        pushEvent(state, `Ceifa da Morte armada: o próximo movimento de ${current.name} pode capturar até uma torre (casas seguras seguem protegidas).`);
+        pushEvent(state, `Ceifa armada: o próximo movimento de ${current.name} pode capturar até uma torre!`);
       } else if (power === "isis") {
         if (state.awaiting !== "roll")
           throw new Error("A Saída de Ísis é usada antes de rolar o dado.");
@@ -1095,7 +1120,7 @@ var Actions = {
         state.seq += 1;
         state.lastMove = { pid: current.pid, token: ti, from: -1, path, captured, fog: false, special: "isis", seq: state.seq };
         state.turnDeadline = 0;
-        pushEvent(state, `Saída de Ísis: ${current.name} tirou uma peça da base sem precisar do 6! Agora role o dado.`);
+        pushEvent(state, `Saída de Ísis: ${current.name} tirou uma peça da base sem o 6!`);
       } else if (power === "sekhmet") {
         if (state.awaiting !== "roll")
           throw new Error("O Avanço de Sekhmet é usado antes de rolar o dado.");
@@ -1117,7 +1142,7 @@ var Actions = {
         state.seq += 1;
         state.lastMove = { pid: current.pid, token: ti, from, path, captured, fog: false, special: "sekhmet", seq: state.seq };
         state.turnDeadline = 0;
-        pushEvent(state, `Avanço de Sekhmet: a peça de ${current.name} avançou +3 casas! Agora role o dado.`);
+        pushEvent(state, `Avanço de Sekhmet: a peça de ${current.name} andou +3 casas!`);
         if (current.tokens.every((x) => x >= FINISH)) {
           const won = state.pot;
           current.coins += won;
