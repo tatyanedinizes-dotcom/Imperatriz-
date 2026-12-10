@@ -554,3 +554,24 @@ main.max-w-xl input:focus-visible{
   main.max-w-xl section.mt-4.flex.flex-col.gap-4 > button{min-height:136px}
   main.max-w-xl section.mt-4.flex.flex-col.gap-4 > button .font-display.mt-3.block{font-size:27px!important}
 }
+
+
+/* Mercado de dados: sigilos individuais e prévias maiores */
+[data-generated-space-root] .dice-btn{overflow:hidden!important;isolation:isolate}
+[data-generated-space-root] .dice-btn .dice-pips{z-index:1}
+[data-generated-space-root] .dice-btn .dice-sigil{
+ position:absolute;right:5px;bottom:4px;z-index:3;display:grid;place-items:center;
+ width:25%;height:25%;min-width:15px;min-height:15px;border-radius:7px;
+ color:var(--dice-sigil-color,#f5d98b);font-size:clamp(10px,25%,22px);font-weight:900;line-height:1;
+ background:rgba(8,5,14,.82);border:1px solid currentColor;
+ box-shadow:0 2px 6px #000a,inset 0 1px #fff3;text-shadow:0 0 7px currentColor;
+}
+[data-generated-space-root] .dice-mago{--dice-sigil-color:#f2c96d}
+[data-generated-space-root] .dice-sacerdotisa{--dice-sigil-color:#d6c3ff}
+[data-generated-space-root] .dice-pombagira{--dice-sigil-color:#ff9ab9}
+[data-generated-space-root] .dice-morte{--dice-sigil-color:#e7edf8}
+[data-generated-space-root] .dice-isis{--dice-sigil-color:#f2dd9a}
+[data-generated-space-root] .imperatriz-die-market-card{min-width:0;min-height:210px}
+[data-generated-space-root] .imperatriz-die-market-card>span:nth-child(2){width:100%}
+[data-generated-space-root] .imperatriz-die-market-card .dice-btn{box-shadow:0 9px 18px #0009,inset 0 2px 3px #fff6,inset 0 -5px 9px #0005!important}
+@media(max-width:380px){[data-generated-space-root] .imperatriz-die-market-card{padding:8px!important}}
