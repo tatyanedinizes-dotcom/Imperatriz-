@@ -493,6 +493,7 @@ function rollDiceInternal(state) {
       if (p.pitySix) pushEvent(state, `A sorte está prestes a virar para ${p.name}: o próximo dado terá chance aumentada de 6.`);
     }
   }
+}
 var AUTO_PASS_MS = 4000;
 function applyAutoPass(state) {
   if (state.phase !== "playing" || state.awaiting !== "move")
