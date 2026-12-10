@@ -500,7 +500,6 @@ function rollDiceInternal(state) {
     }
   }
 }
-var AUTO_PASS_MS = 3000;
 function applyAutoPass(state) {
   if (state.phase !== "playing" || !state.turnDeadline)
     return;
@@ -509,7 +508,7 @@ function applyAutoPass(state) {
   const p = state.players[state.turn];
   if (!p)
     return;
-  state.turnDeadline = Date.now() + TURN_TIMEOUT_MS;
+  state.turnDeadline = 0;
   state.stuckSince = 0;
   if (p.morteArmed)
     p.morteArmed = false;
@@ -703,7 +702,7 @@ var Actions = {
     }
   }),
   getRoom: defineAction({
-    description: "Lê o estado atual de uma sala (polling do jogo). Sem timer de vez; só passa sozinha a vez de quem rolou e não pode andar, depois de uma folga curta.",
+    description: "Lê o estado atual da sala e passa a vez após 15 segundos sem concluir a jogada. Nunca rola o dado nem move peças automaticamente.",
     request: z.object({ code: z.string().min(3).max(8) }),
     response: roomResponse,
     async handler(ctx, args) {
