@@ -1,0 +1,61 @@
+/* IMPERATRIZ — Reino Vivo: tabuleiro arcano cinematográfico */
+:root{
+ --rv-night:#09070e;--rv-stone:#171321;--rv-stone2:#282036;
+ --rv-gold:#e9cb83;--rv-gold2:#9c7137;--rv-violet:#9b79d2;
+ --rv-wine:#762b4b;--rv-ice:#c8b7ef;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"]{
+ overflow:visible!important;
+ border-radius:26px!important;
+ background:radial-gradient(ellipse at 50% 45%,#30223e 0%,#17111f 54%,#08070c 100%)!important;
+ box-shadow:0 0 0 1px #e9cb835c,0 0 0 5px #17101e,0 0 0 6px #9c713777,0 24px 60px #000d,0 0 42px #8060b033!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .imperatriz-track-cell{
+ stroke:#b79bce!important;stroke-width:1.6!important;
+ filter:drop-shadow(0 2px 3px #000b)!important;
+ transition:fill .25s ease,stroke .25s ease,filter .25s ease!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .imperatriz-track-cell:nth-of-type(odd){
+ filter:drop-shadow(0 0 4px #a887d322)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .path-glow{
+ fill:#f3d994!important;stroke:#fff4ce!important;
+ filter:drop-shadow(0 0 5px #f4d68b) drop-shadow(0 0 12px #a985e8)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .dest-ring{
+ stroke:#fff0bd!important;stroke-width:3.4!important;
+ filter:drop-shadow(0 0 7px #ffe6a3) drop-shadow(0 0 15px #b58ce8)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .board-token{
+ cursor:pointer;filter:drop-shadow(0 5px 5px #000b);
+ transition:transform .32s cubic-bezier(.2,.8,.2,1),filter .2s ease!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .board-token.token-movable{
+ filter:drop-shadow(0 0 7px #f3d994) drop-shadow(0 0 15px #9d78d4)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .board-token.token-movable circle{
+ animation:rv-piece-awake 1.65s ease-in-out infinite!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .tower-aura,
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .tower-shield{
+ filter:drop-shadow(0 0 7px #f2d48a) drop-shadow(0 0 14px #9c78d2)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .burst-ring{
+ filter:drop-shadow(0 0 8px #fff0b8) drop-shadow(0 0 18px #9f7bd4)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .burst-particle{
+ filter:drop-shadow(0 0 5px #f7d98f)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .fog-drift{
+ filter:drop-shadow(0 0 10px #a78bd7)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .special-beam{
+ filter:drop-shadow(0 0 10px #f4d58c)!important;
+}
+@keyframes rv-piece-awake{
+ 0%,100%{opacity:.82;filter:drop-shadow(0 0 2px #f4d58c)}
+ 50%{opacity:1;filter:drop-shadow(0 0 10px #f4d58c) drop-shadow(0 0 15px #a783dc)}
+}
+@media(prefers-reduced-motion:reduce){
+ [data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] *{animation:none!important;transition:none!important}
+}
