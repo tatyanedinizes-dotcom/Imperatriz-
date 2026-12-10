@@ -16,8 +16,8 @@ var stats = { __table: "stats", pid: { __col: "pid" } };
 
 // ts-spaces/jogo-da-imperatriz-online/server/src/actions.ts
 var TRACK = 52;
-var HOME_START = 51;
-var FINISH = 56;
+var HOME_START = 52;
+var FINISH = 57;
 var SAFE = new Set([0, 13, 26, 39, 8, 21, 34, 47]);
 var SPECIAL_OFFSETS = {
   1: "estrela",
