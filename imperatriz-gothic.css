@@ -59,3 +59,51 @@ svg[aria-label="Tabuleiro de ludo"]{
     padding-bottom:env(safe-area-inset-bottom)!important;
   }
 }
+
+
+/* IMPERATRIZ — direção de arte: salão gótico, tabuleiro limpo e respirado */
+:root{
+ --imp-bg:#09070d;--imp-card:#17111c;--imp-card-hi:#241522;
+ --imp-gold:#e6c27b;--imp-rose:#9f4969;--imp-lilac:#a996c9;
+}
+body{background-color:#09070d!important}
+[data-generated-space-root] main{isolation:isolate}
+[data-generated-space-root] section{scroll-margin-top:12px}
+[data-generated-space-root] .stone-panel,
+[data-generated-space-root] .velvet-deep,
+[data-generated-space-root] .familiar-frame{
+ border:1px solid #d5ad6a55!important;
+ box-shadow:0 16px 38px #0009,inset 0 1px #fff2!important;
+}
+[data-generated-space-root] .stone-panel{
+ background:linear-gradient(145deg,#2b1b2b 0%,#17111d 58%,#100c14 100%)!important;
+}
+[data-generated-space-root] .velvet-deep{
+ background:radial-gradient(ellipse at 50% 0%,#7d3150 0%,#351629 48%,#140d18 100%)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"]{
+ display:block;width:100%;height:100%;max-width: min(100%, 760px);
+ margin-inline:auto;border-radius:22px;
+ filter:drop-shadow(0 18px 26px #000b) drop-shadow(0 0 18px #9d527033);
+}
+[data-generated-space-root] .min-h-dvh{background:transparent}
+[data-generated-space-root] .event-toast{
+ border:1px solid #e6c27b88;box-shadow:0 8px 24px #0009;
+ background:linear-gradient(120deg,#4a1832,#24152f)!important;
+}
+[data-generated-space-root] button:not(:disabled){
+ transition:transform .18s ease,filter .18s ease,box-shadow .18s ease!important;
+}
+[data-generated-space-root] button:not(:disabled):active{transform:scale(.975)!important}
+[data-generated-space-root] input:focus,[data-generated-space-root] textarea:focus{
+ outline:2px solid #e6c27b!important;outline-offset:2px;
+}
+@media(min-width:700px){
+ [data-generated-space-root] main{max-width:920px!important}
+ [data-generated-space-root] svg[aria-label="Tabuleiro de ludo"]{max-width:760px}
+}
+@media(max-width:600px){
+ [data-generated-space-root] svg[aria-label="Tabuleiro de ludo"]{
+  border-radius:16px;filter:drop-shadow(0 10px 18px #000b);
+ }
+}
