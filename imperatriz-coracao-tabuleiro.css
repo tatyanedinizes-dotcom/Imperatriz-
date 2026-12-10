@@ -109,3 +109,29 @@
 @media(max-width:600px){
  [data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse>circle:first-child{stroke-width:3.4!important}
 }
+
+
+/* CENTRO DO TABULEIRO — medalhão imperial limpo e legível */
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse{
+  filter:drop-shadow(0 8px 13px #000c)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse>circle:first-child{
+  fill:radial-gradient(circle at 35% 25%,#49345d 0%,#21132f 55%,#0d0914 100%)!important;
+  stroke:#f0d18a!important;stroke-width:3.2!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse>circle:nth-child(2){
+  stroke:#b99a61!important;stroke-width:1.2!important;opacity:.8!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse polyline{
+  fill:#3b2852!important;stroke:#f2d48e!important;stroke-width:2.5!important;
+  stroke-linejoin:round!important;filter:drop-shadow(0 0 5px #f2d48e88)!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse polyline+circle{
+  fill:#fff0bd!important;stroke:#8d6a35!important;stroke-width:1!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-spin{
+  stroke:#d8b979!important;stroke-width:1.2!important;stroke-dasharray:2 10!important;opacity:.55!important;
+}
+[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-halo{
+  stroke:#ffe9ad!important;stroke-width:2!important;opacity:.8!important;
+}
