@@ -18,9 +18,9 @@ var kv={
 var queue=Promise.resolve();
 function executeLocal(action,args){
  var run=function(){
-  var req={url:location.href,method:"POST",json:function(){return Promise.resolve({action:action,args:args});}};
-  var env={GAME_KV:kv,ASSETS:{fetch:function(){return Promise.resolve(new Response("nf",{status:404}));}}};
-  return window.__ENGINE__.fetch(req,env).then(function(r){return r.json();}).then(function(j){
+  var req={url:location.origin+location.pathname.replace(/\/?$/,"/")+"actions",method:"POST",json:function(){return Promise.resolve({action:action,args:args});}};
+  var env={GAME_KV:kv,ASSETS:{fetch:function(){return Promise.resolve(new Response(JSON.stringify({error:"Ação desconhecida"}),{status:404,headers:{"content-type":"application/json"}}));}}};
+  return window.__ENGINE__.fetch(req,env).then(function(r){return r.text();}).then(function(t){var j;try{j=JSON.parse(t);}catch(e){throw new Error("Resposta inválida do jogo. Recarrega a página.");}
    if(j&&j.error)throw new Error(j.error);
    return j&&j.data!==undefined?j.data:j;
   });
