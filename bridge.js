@@ -70,19 +70,19 @@ function remote(code,action,args){
  });
 }
 function becomeHost(code){
- hostCodes[code]=true;var c=ensureClient();
- return waitConnect(c).then(function(){return subscribe(c,topic(code,"req"));}).catch(function(){});
+ var c=ensureClient();
+ return waitConnect(c).then(function(){return subscribe(c,topic(code,"req"));}).then(function(){hostCodes[code]=true;return true;});
 }
 var knownHost={}; // code -> true se esta aba criou a sala
 try{JSON.parse(localStorage.getItem("imp-host-codes")||"[]").forEach(function(c){knownHost[c]=true;});}catch(e){}
-function rememberHost(code){knownHost[code]=true;try{localStorage.setItem("imp-host-codes",JSON.stringify(Object.keys(knownHost)));}catch(e){}becomeHost(code);}
+function rememberHost(code){knownHost[code]=true;try{localStorage.setItem("imp-host-codes",JSON.stringify(Object.keys(knownHost)));}catch(e){}return becomeHost(code);}
 // Reanfitriar salas desta pessoa ao recarregar
 Object.keys(knownHost).forEach(function(c){becomeHost(c);});
 
 function handle(action,args){
  args=args||{};
  if(action==="createRoom"){
-  return executeLocal(action,args).then(function(data){if(data&&data.code)rememberHost(data.code);return data;});
+  return executeLocal(action,args).then(function(data){if(data&&data.code)return rememberHost(data.code).then(function(){return data;});return data;});
  }
  var code=args.code?String(args.code).toUpperCase():null;
  if(code&&knownHost[code])return executeLocal(action,args);
