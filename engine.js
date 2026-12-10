@@ -231,7 +231,8 @@ function resolveLanding(state, p, ti, captured) {
   const landed = p.tokens[ti] ?? 0;
   if (landed >= FINISH) {
     p.rev[ti] = false;
-    pushEvent(state, `${p.name} colocou uma peça no Selo de Lilith!`);
+    p.coins += 10;
+    pushEvent(state, `${p.name} colocou uma peça no Selo de Lilith e ganhou +10 moedas!`);
     return true;
   }
   if (landed < 0 || landed >= HOME_START)
