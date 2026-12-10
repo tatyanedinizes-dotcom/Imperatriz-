@@ -65,7 +65,7 @@ var MODES = {
   vip: { maxPlayers: 6, label: "VIP", vip: true },
   equipe: { maxPlayers: 6, label: "Equipe Amigos", vip: false }
 };
-var DIE_POWERS = { mago: "mago", sacerdotisa: "sacerdotisa", pombagira: "pombagira", morte: "morte", isis: "isis", sekhmet: "sekhmet" };
+var DIE_POWERS = { mago: "mago", sacerdotisa: "sacerdotisa", pombagira: "pombagira", morte: "morte", isis: "isis", sekhmet: "sekhmet", nevoa: "pombagira", rosa: "pombagira", caldeirao: "mago", coruja: "sacerdotisa", gira: "mago", lua: "sekhmet", chave: "isis", cristal: "pombagira", selo: "sekhmet" };
 function powerForDie(dieId) {
   return DIE_POWERS[dieId] ?? null;
 }
@@ -1078,7 +1078,7 @@ var Actions = {
     }
   }),
   useDicePower: defineAction({
-    description: "Ativa o poder do dado místico equipado por quem está na vez: Mago, Sacerdotisa, Pombagira, Morte, Ísis ou Sekhmet. Uso único por partida, validado no servidor.",
+    description: "Ativa o poder do dado equipado. Todos os dados especiais possuem uma habilidade funcional; dois resultados 6 consecutivos recarregam uma ativação. Validado no servidor.",
     request: z.object({
       code: z.string().min(3).max(8),
       pid: z.string().min(8).max(64),
