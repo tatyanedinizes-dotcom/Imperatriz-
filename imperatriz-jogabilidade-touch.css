@@ -23,31 +23,31 @@
   width:44px!important;height:44px!important;
   touch-action:manipulation!important;
 }
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"]{
+[data-generated-space-root] {
   position:relative!important;z-index:1!important;
   display:block!important;width:100%!important;height:100%!important;
   max-width:100%!important;max-height:100%!important;
   pointer-events:auto!important;touch-action:pan-y!important;
 }
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .board-token{
+[data-generated-space-root] .board-token{
   pointer-events:all!important;cursor:pointer!important;
   touch-action:manipulation!important;
 }
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .board-token.token-movable{
+[data-generated-space-root] .board-token.token-movable{
   pointer-events:all!important;cursor:pointer!important;
   filter:drop-shadow(0 0 8px #ffe6a3) drop-shadow(0 0 16px #a783dc)!important;
 }
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .board-token.token-movable *{
+[data-generated-space-root] .board-token.token-movable *{
   pointer-events:all!important;
 }
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .path-glow,
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .dest-ring,
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-halo,
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse,
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .fog-drift,
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .special-beam,
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .burst-ring,
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .burst-particle{
+[data-generated-space-root]  .path-glow,
+[data-generated-space-root]  .dest-ring,
+[data-generated-space-root]  .seal-halo,
+[data-generated-space-root]  .seal-pulse,
+[data-generated-space-root]  .fog-drift,
+[data-generated-space-root]  .special-beam,
+[data-generated-space-root]  .burst-ring,
+[data-generated-space-root]  .burst-particle{
   pointer-events:none!important;
 }
 @media(max-width:600px){
@@ -58,7 +58,7 @@
   [data-generated-space-root] button[aria-label="Jogar o dado"] .dice-btn{
     width:50px!important;height:50px!important;
   }
-  [data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .board-token.token-movable{
+  [data-generated-space-root] .board-token.token-movable{
     filter:drop-shadow(0 0 9px #ffe6a3) drop-shadow(0 0 17px #a783dc)!important;
   }
 }
