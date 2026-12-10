@@ -47,6 +47,7 @@ function ensureClient(){
    if(msg.ok)p.resolve(msg.data);else p.reject(new Error(msg.error||"Erro na sala"));
   }
  });
+ client.on("connect",function(){Object.keys(knownHost).forEach(function(code){subscribe(client,topic(code,"req")).then(function(){hostCodes[code]=true;}).catch(function(){});});});
  return client;
 }
 function waitConnect(c){
