@@ -5,23 +5,25 @@ function action(name,args){return fetch(location.pathname.replace(/\/?$/,"/")+"a
 function codeFromUrl(){var q=new URLSearchParams(location.search);return (q.get("sala")||q.get("code")||"").toUpperCase();}
 function currentCode(){var c=codeFromUrl();if(c)return c;var el=Array.from(document.querySelectorAll("p")).find(function(x){return x.textContent.trim()==="Código da sala — manda pra quem vai jogar";});var next=el&&el.nextElementSibling;return next?next.textContent.trim():"";}
 function addButton(){
- var txt=Array.from(document.querySelectorAll("h2")).find(function(x){return x.textContent.indexOf("Quem já chegou")>=0;});
- if(!txt||document.getElementById("imperatriz-ai-join"))return;
- var section=txt.closest("section");if(!section)return;
- var btn=document.createElement("button");btn.id="imperatriz-ai-join";btn.type="button";btn.textContent="✦ Adicionar adversária IA";
- btn.style.cssText="width:100%;margin-top:12px;padding:14px;border-radius:16px;background:linear-gradient(100deg,#5e4390,#8b5b28);color:#fff;font-weight:900;font-size:16px;box-shadow:0 5px 18px #0008";
+ if(document.getElementById("imperatriz-ai-join"))return;
+ var code=currentCode();
+ var txt=Array.from(document.querySelectorAll("h1,h2,h3,p,div")).find(function(x){return x.children.length<3&&/Quem já chegou/i.test(x.textContent||"");});
+ if(!code&&!txt)return;
+ var btn=document.createElement("button");btn.id="imperatriz-ai-join";btn.type="button";btn.textContent="✦ JOGAR CONTRA A MORGANA (IA)";
+ btn.style.cssText="position:fixed;z-index:2147483000;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:calc(100% - 32px);max-width:520px;margin:auto;padding:16px 18px;border:1px solid #e6c77b;border-radius:18px;background:linear-gradient(105deg,#38204f,#80502b);color:#fff;font-weight:900;font-size:15px;letter-spacing:.3px;box-shadow:0 8px 28px #000b;cursor:pointer";
  btn.onclick=async function(){
-  btn.disabled=true;btn.textContent="Invocando adversária…";
+  btn.disabled=true;btn.textContent="✦ INVOCANDO MORGANA…";
   try{
-   var code=currentCode();if(!/^[A-Z0-9]{3,8}$/.test(code))throw Error("Não encontrei o código da sala. Recarregue a sala e tente novamente.");
-   botRoom=code;botPid="imperatriz-ia-"+code.toLowerCase();
-   await action("joinRoom",{code:code,pid:botPid,name:"Morgana · IA",avatar:"bruxa",glyph:"mago",dieId:"mago"});
-   btn.textContent="✦ Morgana entrou na sala";
+   var room=currentCode();if(!/^[A-Z0-9]{3,8}$/.test(room))throw Error("Não encontrei o código da sala. Abra a sala pelo link com ?sala=CODIGO.");
+   botRoom=room;botPid="imperatriz-ia-"+room.toLowerCase();
+   await action("joinRoom",{code:room,pid:botPid,name:"Morgana · IA",avatar:"bruxa",glyph:"mago",dieId:"mago"});
+   btn.textContent="✦ MORGANA ENTROU — INICIE A PARTIDA";
    btn.style.background="linear-gradient(100deg,#285b46,#8b6a2c)";
+   btn.onclick=function(){btn.remove();};
    startBot();
-  }catch(e){btn.disabled=false;btn.textContent="✦ Adicionar adversária IA";alert(e.message||"Não consegui adicionar a IA.");}
+  }catch(e){btn.disabled=false;btn.textContent="✦ JOGAR CONTRA A MORGANA (IA)";alert(e.message||"Não consegui adicionar a IA.");}
  };
- section.appendChild(btn);
+ document.body.appendChild(btn);
 }
 function chooseMove(s){
  var p=s.players[s.turn],best=0,score=-1e9;
