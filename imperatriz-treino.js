@@ -2,7 +2,7 @@
 "use strict";
 var originalFetch=window.fetch.bind(window),arming=false,created=false,joining=false;
 function request(action,args){
- return originalFetch(location.pathname.replace(/\\/?$/,"/")+"actions",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:action,args:args})})
+ return originalFetch(location.pathname.replace(/\/?$/,"/")+"actions",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:action,args:args})})
  .then(function(r){return r.json();}).then(function(x){if(x.error)throw Error(x.error);return x.data||x;});
 }
 // Instala o interceptor ANTES do bundle React capturar window.fetch.
