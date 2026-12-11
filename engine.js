@@ -491,12 +491,19 @@ function rollDiceInternal(state) {
       state.awaiting = "roll";
       state.dice = 0;
       pushEvent(state, `${p.name} tirou 6 e não pode andar: joga de novo!`);
+    } else if (p.tokens.every((prog) => prog === -1)) {
+      // Enquanto todas as peças estiverem na base, 1 a 5 dão nova rolagem.
+      state.awaiting = "roll";
+      state.dice = 0;
+      state.movable = [];
+      state.stuckSince = 0;
+      pushEvent(state, p.name + " ainda está com todas as peças na base. Role novamente: sua vez continua!");
     } else {
       p.stuckTurns = (p.stuckTurns || 0) + 1;
       if (p.stuckTurns >= 3) p.pitySix = true;
       state.stuckSince = Date.now();
-      pushEvent(state, `${p.name} tirou ${state.dice} e não pode andar.`);
-      if (p.pitySix) pushEvent(state, `A sorte está prestes a virar para ${p.name}: o próximo dado terá chance aumentada de 6.`);
+      pushEvent(state, p.name + " tirou " + state.dice + " e não tem movimento possível. Escolha passar a vez.");
+      if (p.pitySix) pushEvent(state, "A sorte está prestes a virar para " + p.name + ": o próximo dado terá chance aumentada de 6.");
     }
   }
 }
