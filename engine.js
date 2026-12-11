@@ -806,8 +806,13 @@ var Actions = {
         throw new Error("Não é a sua vez.");
       if (state.awaiting !== "move")
         throw new Error("Jogue o dado primeiro.");
-      if (!state.movable.includes(args.token))
+      // Saída da base: seis deve permitir selecionar qualquer peça ainda na base,
+      // mesmo se a lista movable recebida estiver desatualizada numa reconexão.
+      const isBaseExit = state.dice === 6 && current.tokens?.[args.token] === -1;
+      if (!state.movable.includes(args.token) && !isBaseExit)
         throw new Error("Essa peça não pode andar agora.");
+      if (isBaseExit && !state.movable.includes(args.token))
+        state.movable = computeMovable(current, state.dice);
       applyMove(state, args.token);
       await maybeRecordStats(ctx, state);
       const version = await saveRoom(ctx, row, state);
