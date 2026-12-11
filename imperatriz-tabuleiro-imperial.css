@@ -45,3 +45,22 @@ svg[aria-label="Tabuleiro de ludo"] .seal-halo{r:58px!important;stroke-width:3!i
 svg[aria-label="Tabuleiro de ludo"] .path-glow{stroke-width:2.4!important}
 svg[aria-label="Tabuleiro de ludo"] .dest-ring{stroke-width:3.4!important}
 @media(max-width:600px){svg[aria-label="Tabuleiro de ludo"]{width:98vw!important}}
+
+
+/* RECONSTRUÇÃO VISUAL — tabuleiro clássico 15×15 inspirado no Ludo Star */
+svg[aria-label="Tabuleiro de ludo"]{width:min(98vw,860px)!important;max-width:860px!important;aspect-ratio:1/1!important;background:#24172d!important;border-radius:22px!important;box-shadow:0 0 0 3px #d9b96f,0 0 0 7px #3a2545,0 18px 48px rgba(0,0,0,.7)!important}
+svg[aria-label="Tabuleiro de ludo"] .imperatriz-track-cell{fill:#f4f0e8!important;stroke:#34283b!important;stroke-width:1.55!important;rx:2px!important;filter:none!important}
+svg[aria-label="Tabuleiro de ludo"] .imperatriz-track-cell:nth-of-type(even){fill:#e9e3da!important;stroke:#34283b!important}
+svg[aria-label="Tabuleiro de ludo"] rect[rx="22"]{filter:drop-shadow(0 3px 4px rgba(0,0,0,.42)) saturate(1.45) brightness(1.25)!important;stroke:#f0d48a!important;stroke-width:2.5!important}
+svg[aria-label="Tabuleiro de ludo"] rect[rx="14"]{fill:rgba(16,10,24,.25)!important;stroke:rgba(255,255,255,.55)!important;stroke-width:1.8!important}
+svg[aria-label="Tabuleiro de ludo"] rect[x="240"][y="240"][width="120"][height="120"]{fill:#21152c!important;stroke:#f2d48a!important;stroke-width:3!important}
+svg[aria-label="Tabuleiro de ludo"] polygon{filter:saturate(1.65) brightness(1.42)!important;stroke:#f2d48a!important;stroke-width:1.6!important}
+svg[aria-label="Tabuleiro de ludo"] .seal-spin{r:53px!important;stroke:#f5dfa8!important;stroke-width:2.3!important}
+svg[aria-label="Tabuleiro de ludo"] .seal-pulse>circle:first-child{r:43px!important;fill:#160d20!important;stroke:#f5dfa8!important;stroke-width:3.2!important}
+svg[aria-label="Tabuleiro de ludo"] .seal-pulse>circle:nth-child(2){r:37px!important;stroke:#c49b58!important;stroke-width:1.8!important}
+svg[aria-label="Tabuleiro de ludo"] .seal-pulse text{fill:#f8e6bd!important}
+svg[aria-label="Tabuleiro de ludo"] .path-glow{fill:#ffe08b!important;stroke:#fff8df!important;stroke-width:2.5!important;filter:drop-shadow(0 0 7px #ffda75) drop-shadow(0 0 14px #b58bea)!important}
+svg[aria-label="Tabuleiro de ludo"] .dest-ring{stroke:#fff4cb!important;stroke-width:3.6!important;filter:drop-shadow(0 0 9px #f4cf75)!important}
+svg[aria-label="Tabuleiro de ludo"] .board-token{filter:drop-shadow(0 3px 3px rgba(0,0,0,.62))!important}
+svg[aria-label="Tabuleiro de ludo"] .board-token.token-movable{filter:drop-shadow(0 0 8px #fff0ae) drop-shadow(0 0 17px #c19aff)!important}
+@media(max-width:600px){svg[aria-label="Tabuleiro de ludo"]{width:98vw!important;max-width:98vw!important;margin:4px auto 12px!important}}
