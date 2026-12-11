@@ -59,6 +59,7 @@ var CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 var AVATARS = ["bruxa", "lua", "louco", "imperatriz", "estrela", "sol", "mundo", "sacerdotisa", "persefone", "afrodite", "isis", "pombagira", "sekhmet", "hecate", "lilith", "vassoura", "mago", "gato", "coruja", "serpente", "corvo", "cristal", "cranio", "chave", "caldeirao", "imperador", "eremita", "hierofante", "cavaleiro", "farao", "alquimista"];
 var EMOTES = ["risada", "amor", "surpresa", "triste", "brava", "festa", "diabinha", "fogo", "coracao", "palmas", "oracao", "dado"];
 var MODES = {
+  treino: { maxPlayers: 2, label: "Modo Treino", vip: false },
   rapida2: { maxPlayers: 2, label: "2 Jogadores", vip: false },
   rapida4: { maxPlayers: 4, label: "4 Jogadores", vip: false },
   privada: { maxPlayers: 6, label: "Mesa Privada", vip: false },
@@ -630,7 +631,7 @@ var Actions = {
     description: "Cria uma sala de ludo online com código de convite e devolve o estado inicial da sala.",
     request: z.object({
       ...identity,
-      mode: z.enum(["rapida2", "rapida4", "privada", "vip", "equipe"])
+      mode: z.enum(["treino", "rapida2", "rapida4", "privada", "vip", "equipe"])
     }),
     response: roomResponse,
     async handler(ctx, args) {
@@ -734,7 +735,7 @@ var Actions = {
       state.players.forEach((p, i) => {
         p.slot = slots[i] ?? i;
         p.start = count > 4 ? STARTS6[i] ?? 0 : STARTS4[p.slot] ?? p.slot * 13;
-        p.coins = START_COINS - BET;
+        p.coins = state.mode === "treino" ? START_COINS : START_COINS - BET;
         p.tokens = [-1, -1, -1, -1];
         p.rev = [false, false, false, false];
         p.prot = [false, false, false, false];
@@ -749,11 +750,11 @@ var Actions = {
       });
       state.choice = null;
       const mode = MODES[state.mode];
-      state.pot = BET * count + (mode?.vip ? 500 : 0);
+      state.pot = state.mode === "treino" ? 0 : BET * count + (mode?.vip ? 500 : 0);
       state.phase = "playing";
       state.winnerPid = null;
       state.lastMove = null;
-      pushEvent(state, `A partida começou! Pote de ${state.pot} moedas. ${state.players[0]?.name ?? ""} joga primeiro.`);
+      pushEvent(state, state.mode === "treino" ? `Modo Treino iniciado: sem aposta e sem perda de moedas. ${state.players[0]?.name ?? ""} joga primeiro.` : `A partida começou! Pote de ${state.pot} moedas. ${state.players[0]?.name ?? ""} joga primeiro.`);
       startTurn(state, 0);
       applyArtifactGuards(state);
       const version = await saveRoom(ctx, row, state);
