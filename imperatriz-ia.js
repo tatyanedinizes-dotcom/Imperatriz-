@@ -63,7 +63,7 @@ async function tick(){
 }
 function startBot(){if(running)return;running=true;timer=setInterval(tick,1050);}
 var obs=new MutationObserver(addButton);
-function init(){addButton();obs.observe(document.body,{childList:true,subtree:true});}
+function init(){addButton();obs.observe(document.body,{childList:true,subtree:true});window.addEventListener("load",addButton);var tries=0;var retry=setInterval(function(){addButton();if(document.getElementById("imperatriz-ai-join")||++tries>=30)clearInterval(retry);},1000);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 window.addEventListener("beforeunload",function(){running=false;if(timer)clearInterval(timer);});
 })();
