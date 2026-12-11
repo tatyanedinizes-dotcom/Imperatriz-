@@ -806,14 +806,20 @@ var Actions = {
         throw new Error("Não é a sua vez.");
       if (state.awaiting !== "move")
         throw new Error("Jogue o dado primeiro.");
-      // Saída da base: seis deve permitir selecionar qualquer peça ainda na base,
-      // mesmo se a lista movable recebida estiver desatualizada numa reconexão.
-      const isBaseExit = state.dice === 6 && current.tokens?.[args.token] === -1;
-      if (!state.movable.includes(args.token) && !isBaseExit)
-        throw new Error("Essa peça não pode andar agora.");
-      if (isBaseExit && !state.movable.includes(args.token))
-        state.movable = computeMovable(current, state.dice);
-      applyMove(state, args.token);
+      // Sempre recalcula as jogadas no servidor antes de validar o clique.
+      // Isso evita que uma lista movable antiga (cache/reconexão) bloqueie a saída.
+      const diceValue = Number(state.dice);
+      const tokenIndex = Number(args.token);
+      if (!Number.isInteger(tokenIndex) || tokenIndex < 0 || tokenIndex > 3)
+        throw new Error("Peça inválida. Toque numa das quatro peças.");
+      state.movable = computeMovable(current, diceValue);
+      const isBaseExit = diceValue === 6 && current.tokens?.[tokenIndex] === -1;
+      if (!state.movable.includes(tokenIndex) && !isBaseExit)
+        throw new Error("Essa peça não pode andar agora. Confira se saiu 6.");
+      // Saída da base é aplicada explicitamente como progresso zero.
+      if (isBaseExit)
+        current.tokens[tokenIndex] = -1;
+      applyMove(state, tokenIndex);
       await maybeRecordStats(ctx, state);
       const version = await saveRoom(ctx, row, state);
       ctx.invalidateQueries();
