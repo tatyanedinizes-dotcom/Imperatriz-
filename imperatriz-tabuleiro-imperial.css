@@ -31,3 +31,17 @@ svg[aria-label="Tabuleiro de ludo"] .board-token.token-movable{animation:imperat
 @keyframes imperatriz-piece-pulse{from{filter:drop-shadow(0 0 5px #f6df9e)}to{filter:drop-shadow(0 0 13px #f6df9e) drop-shadow(0 0 20px #a987d2)}}
 @media(max-width:600px){svg[aria-label="Tabuleiro de ludo"]{width:min(96vw,600px)!important;margin:4px auto 12px!important}}
 @media(prefers-reduced-motion:reduce){svg[aria-label="Tabuleiro de ludo"] .path-glow,svg[aria-label="Tabuleiro de ludo"] .dest-ring,svg[aria-label="Tabuleiro de ludo"] .board-token.token-movable{animation:none!important}}
+
+
+/* Referência Ludo Star: cruz central mais larga e casas com leitura clara */
+svg[aria-label="Tabuleiro de ludo"]{background:#21152a!important}
+svg[aria-label="Tabuleiro de ludo"] .imperatriz-track-cell{rx:5px!important;stroke-width:1.8!important}
+svg[aria-label="Tabuleiro de ludo"] rect[fill^="#"]{shape-rendering:geometricPrecision}
+svg[aria-label="Tabuleiro de ludo"] rect[x="240"][y="240"][width="120"][height="120"]{fill:rgba(12,7,18,.18)!important;stroke:#e6c77e!important;stroke-width:3!important}
+svg[aria-label="Tabuleiro de ludo"] .seal-pulse>circle:first-child{r:45px!important;stroke-width:3.2!important}
+svg[aria-label="Tabuleiro de ludo"] .seal-pulse>circle:nth-child(2){r:39px!important;stroke-width:1.8!important}
+svg[aria-label="Tabuleiro de ludo"] .seal-spin{r:53px!important;stroke-width:2!important}
+svg[aria-label="Tabuleiro de ludo"] .seal-halo{r:58px!important;stroke-width:3!important}
+svg[aria-label="Tabuleiro de ludo"] .path-glow{stroke-width:2.4!important}
+svg[aria-label="Tabuleiro de ludo"] .dest-ring{stroke-width:3.4!important}
+@media(max-width:600px){svg[aria-label="Tabuleiro de ludo"]{width:98vw!important}}
