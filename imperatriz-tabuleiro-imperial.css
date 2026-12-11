@@ -1,20 +1,33 @@
 /* IMPERATRIZ — TABULEIRO IMPERIAL: moldura, casas e acabamento */
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"]{display:block!important;overflow:visible!important;border-radius:28px!important;background:radial-gradient(ellipse at 50% 50%,rgba(130,92,155,.22),transparent 48%),radial-gradient(ellipse at 50% 50%,#24172e 0%,#100c18 68%,#08060c 100%)!important;box-shadow:0 0 0 2px #08060d,0 0 0 4px #b18a4d,0 0 0 6px #382641,0 0 0 7px rgba(224,190,126,.55),0 18px 48px rgba(0,0,0,.68),0 0 42px rgba(137,99,170,.2)!important}
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"]>rect:first-of-type{fill:#120d1b!important;stroke:#e4c27c!important;stroke-width:2.5!important}
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"]>rect:nth-of-type(2){stroke:rgba(238,211,157,.72)!important;stroke-width:1.4!important}
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"]>rect:nth-of-type(3){stroke:rgba(0,0,0,.8)!important}
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .imperatriz-track-cell{fill:#292035!important;stroke:#9d8059!important;stroke-width:1.35!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))!important}
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .imperatriz-track-cell:nth-of-type(even){fill:#21192c!important;stroke:#79618c!important}
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] rect[rx="22"]{stroke:#d4b77b!important;stroke-width:2.3!important;filter:drop-shadow(0 5px 8px rgba(0,0,0,.55))!important}
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] rect[rx="14"]{fill:#100c18!important;stroke:rgba(224,198,150,.48)!important;stroke-width:1.4!important}
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-spin{stroke:#e7c982!important;opacity:.78!important;filter:drop-shadow(0 0 6px rgba(230,194,119,.75))!important}
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse>circle:first-child{fill:#1b1125!important;stroke:#e8c982!important;stroke-width:3!important;filter:drop-shadow(0 0 9px rgba(224,185,111,.65))!important}
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse>circle:nth-child(2){stroke:#a98a5a!important;opacity:.95!important}
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-pulse text{fill:#f3dfb2!important}
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .seal-halo{stroke:#f5dfa8!important;filter:drop-shadow(0 0 8px #d4ae69)!important}
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .path-glow{fill:#e8c77d!important;stroke:#fff0c2!important;filter:drop-shadow(0 0 5px #f4d58c) drop-shadow(0 0 12px rgba(180,137,213,.75))!important}
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .dest-ring{stroke:#fff0c2!important;filter:drop-shadow(0 0 8px #e9c779)!important}
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .board-token{filter:drop-shadow(0 4px 4px rgba(0,0,0,.8))!important}
-[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] .board-token.token-movable{filter:drop-shadow(0 0 8px #f6df9e) drop-shadow(0 0 16px #a987d2)!important}
-@media(max-width:600px){[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"]{border-radius:20px!important}}
-@media(prefers-reduced-motion:reduce){[data-generated-space-root] svg[aria-label="Tabuleiro de ludo"] *{transition:none!important}}
+svg[aria-label="Tabuleiro de ludo"]{display:block!important;overflow:visible!important;border-radius:28px!important;background:radial-gradient(ellipse at 50% 50%,rgba(130,92,155,.22),transparent 48%),radial-gradient(ellipse at 50% 50%,#24172e 0%,#100c18 68%,#08060c 100%)!important;box-shadow:0 0 0 2px #08060d,0 0 0 4px #b18a4d,0 0 0 6px #382641,0 0 0 7px rgba(224,190,126,.55),0 18px 48px rgba(0,0,0,.68),0 0 42px rgba(137,99,170,.2)!important}
+svg[aria-label="Tabuleiro de ludo"]>rect:first-of-type{fill:#120d1b!important;stroke:#e4c27c!important;stroke-width:2.5!important}
+svg[aria-label="Tabuleiro de ludo"]>rect:nth-of-type(2){stroke:rgba(238,211,157,.72)!important;stroke-width:1.4!important}
+svg[aria-label="Tabuleiro de ludo"]>rect:nth-of-type(3){stroke:rgba(0,0,0,.8)!important}
+svg[aria-label="Tabuleiro de ludo"] .imperatriz-track-cell{fill:#292035!important;stroke:#9d8059!important;stroke-width:1.35!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))!important}
+svg[aria-label="Tabuleiro de ludo"] .imperatriz-track-cell:nth-of-type(even){fill:#21192c!important;stroke:#79618c!important}
+svg[aria-label="Tabuleiro de ludo"] rect[rx="22"]{stroke:#d4b77b!important;stroke-width:2.3!important;filter:drop-shadow(0 5px 8px rgba(0,0,0,.55))!important}
+svg[aria-label="Tabuleiro de ludo"] rect[rx="14"]{fill:#100c18!important;stroke:rgba(224,198,150,.48)!important;stroke-width:1.4!important}
+svg[aria-label="Tabuleiro de ludo"] .seal-spin{stroke:#e7c982!important;opacity:.78!important;filter:drop-shadow(0 0 6px rgba(230,194,119,.75))!important}
+svg[aria-label="Tabuleiro de ludo"] .seal-pulse>circle:first-child{fill:#1b1125!important;stroke:#e8c982!important;stroke-width:3!important;filter:drop-shadow(0 0 9px rgba(224,185,111,.65))!important}
+svg[aria-label="Tabuleiro de ludo"] .seal-pulse>circle:nth-child(2){stroke:#a98a5a!important;opacity:.95!important}
+svg[aria-label="Tabuleiro de ludo"] .seal-pulse text{fill:#f3dfb2!important}
+svg[aria-label="Tabuleiro de ludo"] .seal-halo{stroke:#f5dfa8!important;filter:drop-shadow(0 0 8px #d4ae69)!important}
+svg[aria-label="Tabuleiro de ludo"] .path-glow{fill:#e8c77d!important;stroke:#fff0c2!important;filter:drop-shadow(0 0 5px #f4d58c) drop-shadow(0 0 12px rgba(180,137,213,.75))!important}
+svg[aria-label="Tabuleiro de ludo"] .dest-ring{stroke:#fff0c2!important;filter:drop-shadow(0 0 8px #e9c779)!important}
+svg[aria-label="Tabuleiro de ludo"] .board-token{filter:drop-shadow(0 4px 4px rgba(0,0,0,.8))!important}
+svg[aria-label="Tabuleiro de ludo"] .board-token.token-movable{filter:drop-shadow(0 0 8px #f6df9e) drop-shadow(0 0 16px #a987d2)!important}
+@media(max-width:600px){svg[aria-label="Tabuleiro de ludo"]{border-radius:20px!important}}
+@media(prefers-reduced-motion:reduce){svg[aria-label="Tabuleiro de ludo"] *{transition:none!important}}
+
+
+/* FOCO NA PARTIDA: tabuleiro amplo, centralizado e com jogadas legíveis */
+div:has(> svg[aria-label="Tabuleiro de ludo"]){width:100%!important;max-width:none!important;min-width:0!important;display:flex!important;justify-content:center!important;align-items:center!important;grid-column:1/-1!important}
+svg[aria-label="Tabuleiro de ludo"]{width:min(94vw,860px)!important;max-width:none!important;height:auto!important;aspect-ratio:1/1!important;flex:0 0 auto!important;margin:10px auto 18px!important;overflow:visible!important}
+svg[aria-label="Tabuleiro de ludo"] .path-glow{animation:imperatriz-move-pulse 1.15s ease-in-out infinite alternate!important}
+svg[aria-label="Tabuleiro de ludo"] .dest-ring{animation:imperatriz-dest-pulse .85s ease-in-out infinite alternate!important}
+svg[aria-label="Tabuleiro de ludo"] .board-token.token-movable{animation:imperatriz-piece-pulse 1s ease-in-out infinite alternate!important}
+@keyframes imperatriz-move-pulse{from{opacity:.62;filter:drop-shadow(0 0 3px #f4d58c)}to{opacity:1;filter:drop-shadow(0 0 9px #f4d58c) drop-shadow(0 0 15px rgba(180,137,213,.9))}}
+@keyframes imperatriz-dest-pulse{from{opacity:.55;stroke-width:2}to{opacity:1;stroke-width:4}}
+@keyframes imperatriz-piece-pulse{from{filter:drop-shadow(0 0 5px #f6df9e)}to{filter:drop-shadow(0 0 13px #f6df9e) drop-shadow(0 0 20px #a987d2)}}
+@media(max-width:600px){svg[aria-label="Tabuleiro de ludo"]{width:min(96vw,600px)!important;margin:4px auto 12px!important}}
+@media(prefers-reduced-motion:reduce){svg[aria-label="Tabuleiro de ludo"] .path-glow,svg[aria-label="Tabuleiro de ludo"] .dest-ring,svg[aria-label="Tabuleiro de ludo"] .board-token.token-movable{animation:none!important}}
