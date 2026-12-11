@@ -508,10 +508,21 @@ function rollDiceInternal(state) {
     }
   }
 }
+var AUTO_PASS_DELAY_MS = 1500;
 function applyAutoPass(state) {
-  // A vez nunca é encerrada por tempo. O jogador mantém o turno
-  // até concluir a jogada ou escolher passar quando não houver movimento.
-  return;
+  // Se o dado não permitir nenhum movimento, a vez passa sozinha
+  // depois de uma breve pausa para o resultado do dado ficar visível.
+  if (state.phase !== "playing" || state.awaiting !== "move" ||
+      state.movable.length > 0 || !state.stuckSince) return;
+  if (Date.now() - state.stuckSince < AUTO_PASS_DELAY_MS) return;
+  const p = state.players[state.turn];
+  if (!p) return;
+  if (p.morteArmed) {
+    p.morteArmed = false;
+    pushEvent(state, `A Ceifa de ${p.name} se desfez sem uso.`);
+  }
+  pushEvent(state, `${p.name} não tinha jogada possível. A vez passou automaticamente.`);
+  nextTurn(state);
 }
 async function loadRoom(ctx, code) {
   const db = ctx.db();
@@ -699,7 +710,7 @@ var Actions = {
     }
   }),
   getRoom: defineAction({
-    description: "Lê o estado atual da sala e passa a vez após 15 segundos sem concluir a jogada. Nunca rola o dado nem move peças automaticamente.",
+    description: "Lê o estado atual da sala e passa automaticamente a vez após breve pausa quando não há movimento possível.",
     request: z.object({ code: z.string().min(3).max(8) }),
     response: roomResponse,
     async handler(ctx, args) {
